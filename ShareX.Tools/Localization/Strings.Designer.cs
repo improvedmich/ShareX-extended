@@ -3184,6 +3184,15 @@ namespace ShareX.Tools.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The clipboard does not contain an image..
+        /// </summary>
+        public static string ImageResizerWindow_Clipboard_no_image {
+            get {
+                return ResourceManager.GetString("ImageResizerWindow_Clipboard_no_image", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Fill.
         /// </summary>
         public static string ImageResizerWindow_Fill {
@@ -3207,6 +3216,15 @@ namespace ShareX.Tools.Localization {
         public static string ImageResizerWindow_Image_resizer {
             get {
                 return ResourceManager.GetString("ImageResizerWindow_Image_resizer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Paste.
+        /// </summary>
+        public static string ImageResizerWindow_Paste {
+            get {
+                return ResourceManager.GetString("ImageResizerWindow_Paste", resourceCulture);
             }
         }
         

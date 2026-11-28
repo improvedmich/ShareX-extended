@@ -1103,6 +1103,9 @@
   <data name="ImageConverterWindow_WebPLossless" xml:space="preserve">
     <value>무손실</value>
   </data>
+  <data name="ImageResizerWindow_Clipboard_no_image" xml:space="preserve">
+    <value>클립보드에 이미지가 없습니다.</value>
+  </data>
   <data name="ImageResizerWindow_Fill" xml:space="preserve">
     <value>채우기</value>
   </data>
@@ -1111,6 +1114,9 @@
   </data>
   <data name="ImageResizerWindow_Image_resizer" xml:space="preserve">
     <value>이미지 크기 조정 도구</value>
+  </data>
+  <data name="ImageResizerWindow_Paste" xml:space="preserve">
+    <value>붙여넣기</value>
   </data>
   <data name="ImageResizerWindow_Resize_image" xml:space="preserve">
     <value>이미지 크기 조정</value>

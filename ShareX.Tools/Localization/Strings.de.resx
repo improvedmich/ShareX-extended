@@ -1103,6 +1103,9 @@ Dateipfad: {0}</value>
   <data name="ImageConverterWindow_WebPLossless" xml:space="preserve">
     <value>Verlustfrei</value>
   </data>
+  <data name="ImageResizerWindow_Clipboard_no_image" xml:space="preserve">
+    <value>Die Zwischenablage enthält kein Bild.</value>
+  </data>
   <data name="ImageResizerWindow_Fill" xml:space="preserve">
     <value>Ausfüllen</value>
   </data>
@@ -1111,6 +1114,9 @@ Dateipfad: {0}</value>
   </data>
   <data name="ImageResizerWindow_Image_resizer" xml:space="preserve">
     <value>Bildgrößenänderung</value>
+  </data>
+  <data name="ImageResizerWindow_Paste" xml:space="preserve">
+    <value>Einfügen</value>
   </data>
   <data name="ImageResizerWindow_Resize_image" xml:space="preserve">
     <value>Bildgröße ändern</value>

@@ -1103,6 +1103,9 @@ Cesta k souboru: {0}</value>
   <data name="ImageConverterWindow_WebPLossless" xml:space="preserve">
     <value>Bezeztrátový</value>
   </data>
+  <data name="ImageResizerWindow_Clipboard_no_image" xml:space="preserve">
+    <value>Schránka neobsahuje obrázek.</value>
+  </data>
   <data name="ImageResizerWindow_Fill" xml:space="preserve">
     <value>Vyplnit</value>
   </data>
@@ -1111,6 +1114,9 @@ Cesta k souboru: {0}</value>
   </data>
   <data name="ImageResizerWindow_Image_resizer" xml:space="preserve">
     <value>Měnič velikosti obrázků</value>
+  </data>
+  <data name="ImageResizerWindow_Paste" xml:space="preserve">
+    <value>Vložit</value>
   </data>
   <data name="ImageResizerWindow_Resize_image" xml:space="preserve">
     <value>Změnit velikost obrázku</value>

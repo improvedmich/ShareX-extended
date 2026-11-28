@@ -1103,6 +1103,9 @@
   <data name="ImageConverterWindow_WebPLossless" xml:space="preserve">
     <value>Без втрат</value>
   </data>
+  <data name="ImageResizerWindow_Clipboard_no_image" xml:space="preserve">
+    <value>Буфер обміну не містить зображення.</value>
+  </data>
   <data name="ImageResizerWindow_Fill" xml:space="preserve">
     <value>Заповнити</value>
   </data>
@@ -1111,6 +1114,9 @@
   </data>
   <data name="ImageResizerWindow_Image_resizer" xml:space="preserve">
     <value>Зміна розміру зображення</value>
+  </data>
+  <data name="ImageResizerWindow_Paste" xml:space="preserve">
+    <value>Вставити</value>
   </data>
   <data name="ImageResizerWindow_Resize_image" xml:space="preserve">
     <value>Змінити розмір зображення</value>

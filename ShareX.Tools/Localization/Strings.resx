@@ -1104,6 +1104,9 @@ File path: {0}</value>
   <data name="ImageConverterWindow_WebPLossless" xml:space="preserve">
     <value>Lossless</value>
   </data>
+  <data name="ImageResizerWindow_Clipboard_no_image" xml:space="preserve">
+    <value>The clipboard does not contain an image.</value>
+  </data>
   <data name="ImageResizerWindow_Fill" xml:space="preserve">
     <value>Fill</value>
   </data>
@@ -1112,6 +1115,9 @@ File path: {0}</value>
   </data>
   <data name="ImageResizerWindow_Image_resizer" xml:space="preserve">
     <value>Image resizer</value>
+  </data>
+  <data name="ImageResizerWindow_Paste" xml:space="preserve">
+    <value>Paste</value>
   </data>
   <data name="ImageResizerWindow_Resize_image" xml:space="preserve">
     <value>Resize image</value>

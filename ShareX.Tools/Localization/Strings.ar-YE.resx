@@ -1103,6 +1103,9 @@
   <data name="ImageConverterWindow_WebPLossless" xml:space="preserve">
     <value>بلا فقدان</value>
   </data>
+  <data name="ImageResizerWindow_Clipboard_no_image" xml:space="preserve">
+    <value>لا تحتوي الحافظة على صورة.</value>
+  </data>
   <data name="ImageResizerWindow_Fill" xml:space="preserve">
     <value>تعبئة</value>
   </data>
@@ -1111,6 +1114,9 @@
   </data>
   <data name="ImageResizerWindow_Image_resizer" xml:space="preserve">
     <value>أداة تغيير حجم الصور</value>
+  </data>
+  <data name="ImageResizerWindow_Paste" xml:space="preserve">
+    <value>لصق</value>
   </data>
   <data name="ImageResizerWindow_Resize_image" xml:space="preserve">
     <value>تغيير حجم الصورة</value>

@@ -1103,6 +1103,9 @@ Calea fișierului: {0}</value>
   <data name="ImageConverterWindow_WebPLossless" xml:space="preserve">
     <value>Fără pierderi</value>
   </data>
+  <data name="ImageResizerWindow_Clipboard_no_image" xml:space="preserve">
+    <value>Clipboardul nu conține o imagine.</value>
+  </data>
   <data name="ImageResizerWindow_Fill" xml:space="preserve">
     <value>Umplere</value>
   </data>
@@ -1111,6 +1114,9 @@ Calea fișierului: {0}</value>
   </data>
   <data name="ImageResizerWindow_Image_resizer" xml:space="preserve">
     <value>Redimensionare imagine</value>
+  </data>
+  <data name="ImageResizerWindow_Paste" xml:space="preserve">
+    <value>Lipire</value>
   </data>
   <data name="ImageResizerWindow_Resize_image" xml:space="preserve">
     <value>Redimensionează imaginea</value>

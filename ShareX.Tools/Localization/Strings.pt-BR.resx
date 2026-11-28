@@ -1103,6 +1103,9 @@ Caminho do arquivo: {0}</value>
   <data name="ImageConverterWindow_WebPLossless" xml:space="preserve">
     <value>Sem perdas</value>
   </data>
+  <data name="ImageResizerWindow_Clipboard_no_image" xml:space="preserve">
+    <value>A área de transferência não contém uma imagem.</value>
+  </data>
   <data name="ImageResizerWindow_Fill" xml:space="preserve">
     <value>Preencher</value>
   </data>
@@ -1111,6 +1114,9 @@ Caminho do arquivo: {0}</value>
   </data>
   <data name="ImageResizerWindow_Image_resizer" xml:space="preserve">
     <value>Redimensionador de imagens</value>
+  </data>
+  <data name="ImageResizerWindow_Paste" xml:space="preserve">
+    <value>Colar</value>
   </data>
   <data name="ImageResizerWindow_Resize_image" xml:space="preserve">
     <value>Redimensionar imagem</value>

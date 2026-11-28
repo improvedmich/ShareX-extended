@@ -1103,6 +1103,9 @@
   <data name="ImageConverterWindow_WebPLossless" xml:space="preserve">
     <value>हानिरहित</value>
   </data>
+  <data name="ImageResizerWindow_Clipboard_no_image" xml:space="preserve">
+    <value>क्लिपबोर्ड में कोई छवि नहीं है।</value>
+  </data>
   <data name="ImageResizerWindow_Fill" xml:space="preserve">
     <value>भरें</value>
   </data>
@@ -1111,6 +1114,9 @@
   </data>
   <data name="ImageResizerWindow_Image_resizer" xml:space="preserve">
     <value>छवि आकार परिवर्तक</value>
+  </data>
+  <data name="ImageResizerWindow_Paste" xml:space="preserve">
+    <value>चिपकाएँ</value>
   </data>
   <data name="ImageResizerWindow_Resize_image" xml:space="preserve">
     <value>चित्र का आकार बदलें</value>

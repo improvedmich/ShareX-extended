@@ -23,17 +23,23 @@
             <Grid Grid.Row="0" ColumnDefinitions="360,340,*" ColumnSpacing="12">
                 <Border Grid.Column="0" Classes="tool-panel">
                     <Grid RowDefinitions="Auto,*" RowSpacing="10">
-                        <Grid Grid.Row="0" ColumnDefinitions="Auto,Auto,*" ColumnSpacing="8">
+                        <Grid Grid.Row="0" ColumnDefinitions="Auto,Auto,Auto,*" ColumnSpacing="8">
                             <Button Grid.Column="0" Command="{Binding AddCommand}">
                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                     <iconControls:IconPresenter Icon="{x:Static icons:AppIcons.Plus}"/>
                                     <TextBlock Text="{x:Static localization:Strings.ImageThumbnailerWindow_Add}"/>
                                 </StackPanel>
                             </Button>
-                            <Button Grid.Column="1" Command="{Binding RemoveCommand}" IsEnabled="{Binding CanRemove}">
+                            <Button Grid.Column="1" Command="{Binding PasteFromClipboardCommand}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <iconControls:IconPresenter Icon="{x:Static icons:AppIcons.ClipboardPaste}"/>
+                                    <TextBlock Text="{x:Static localization:Strings.ImageResizerWindow_Paste}"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Grid.Column="2" Command="{Binding RemoveCommand}" IsEnabled="{Binding CanRemove}">
                                 <iconControls:IconPresenter Icon="{x:Static icons:AppIcons.Trash}"/>
                             </Button>
-                            <TextBlock Grid.Column="2" Text="{Binding ImageCountText}"
+                            <TextBlock Grid.Column="3" Text="{Binding ImageCountText}"
                                        Foreground="{DynamicResource ShareX.Brush.Text.Secondary}"
                                        HorizontalAlignment="Right" VerticalAlignment="Center"/>
                         </Grid>

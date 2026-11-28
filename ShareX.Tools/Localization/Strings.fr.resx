@@ -1103,6 +1103,9 @@ Chemin du fichier : {0}</value>
   <data name="ImageConverterWindow_WebPLossless" xml:space="preserve">
     <value>Sans perte</value>
   </data>
+  <data name="ImageResizerWindow_Clipboard_no_image" xml:space="preserve">
+    <value>Le presse-papiers ne contient aucune image.</value>
+  </data>
   <data name="ImageResizerWindow_Fill" xml:space="preserve">
     <value>Remplir</value>
   </data>
@@ -1111,6 +1114,9 @@ Chemin du fichier : {0}</value>
   </data>
   <data name="ImageResizerWindow_Image_resizer" xml:space="preserve">
     <value>Redimensionneur d’image</value>
+  </data>
+  <data name="ImageResizerWindow_Paste" xml:space="preserve">
+    <value>Coller</value>
   </data>
   <data name="ImageResizerWindow_Resize_image" xml:space="preserve">
     <value>Redimensionner l’image</value>

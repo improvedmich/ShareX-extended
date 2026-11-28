@@ -25,6 +25,7 @@
 
 using Avalonia.Controls;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform.Storage;
@@ -53,6 +54,7 @@ public partial class ImageResizerWindow : Window
         DragDrop.SetAllowDrop(this, true);
         AddHandler(DragDrop.DragOverEvent, OnDragOver);
         AddHandler(DragDrop.DropEvent, OnDrop);
+        AddHandler(KeyDownEvent, OnKeyDown, RoutingStrategies.Tunnel);
         Closed += (_, _) => _viewModel.Dispose();
 
         _viewModel.AddFiles(imageFiles);
@@ -82,6 +84,18 @@ public partial class ImageResizerWindow : Window
                 : null
         });
         return folders.FirstOrDefault()?.Path.LocalPath;
+    }
+
+    private void OnKeyDown(object? sender, KeyEventArgs e)
+    {
+        // Text fields keep their own Ctrl+V handling.
+        if (e.Handled || e.Key != Key.V || e.KeyModifiers != KeyModifiers.Control || e.Source is TextBox)
+        {
+            return;
+        }
+
+        _viewModel.PasteFromClipboardCommand.Execute(null);
+        e.Handled = true;
     }
 
     private void OnSelectionChanged(object? sender, SelectionChangedEventArgs e)

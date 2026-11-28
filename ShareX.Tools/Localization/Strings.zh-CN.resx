@@ -1103,6 +1103,9 @@
   <data name="ImageConverterWindow_WebPLossless" xml:space="preserve">
     <value>无损</value>
   </data>
+  <data name="ImageResizerWindow_Clipboard_no_image" xml:space="preserve">
+    <value>剪贴板不含图像。</value>
+  </data>
   <data name="ImageResizerWindow_Fill" xml:space="preserve">
     <value>填充</value>
   </data>
@@ -1111,6 +1114,9 @@
   </data>
   <data name="ImageResizerWindow_Image_resizer" xml:space="preserve">
     <value>图像大小调整工具</value>
+  </data>
+  <data name="ImageResizerWindow_Paste" xml:space="preserve">
+    <value>粘贴</value>
   </data>
   <data name="ImageResizerWindow_Resize_image" xml:space="preserve">
     <value>调整图像大小</value>

@@ -1103,6 +1103,9 @@
   <data name="ImageConverterWindow_WebPLossless" xml:space="preserve">
     <value>ロスレス</value>
   </data>
+  <data name="ImageResizerWindow_Clipboard_no_image" xml:space="preserve">
+    <value>クリップボードに画像がありません。</value>
+  </data>
   <data name="ImageResizerWindow_Fill" xml:space="preserve">
     <value>塗りつぶし</value>
   </data>
@@ -1111,6 +1114,9 @@
   </data>
   <data name="ImageResizerWindow_Image_resizer" xml:space="preserve">
     <value>画像リサイザー</value>
+  </data>
+  <data name="ImageResizerWindow_Paste" xml:space="preserve">
+    <value>貼り付け</value>
   </data>
   <data name="ImageResizerWindow_Resize_image" xml:space="preserve">
     <value>画像のサイズ変更</value>

@@ -119,6 +119,48 @@ public sealed partial class ImageResizerViewModel : ViewModelBase, IDisposable
         }
     }
 
+    [RelayCommand]
+    private async Task PasteFromClipboardAsync()
+    {
+        if (IsBusy)
+        {
+            return;
+        }
+
+        try
+        {
+            string[]? clipboardFiles = ClipboardHelpers.GetFileDropList();
+            if (clipboardFiles != null)
+            {
+                string[] imageFiles = clipboardFiles.Where(FileHelpers.IsImageFile).ToArray();
+                if (imageFiles.Length > 0)
+                {
+                    AddFiles(imageFiles);
+                    return;
+                }
+            }
+
+            using SKBitmap? image = ClipboardHelpers.GetImage();
+            if (image == null)
+            {
+                Message = Localization.Strings.ImageResizerWindow_Clipboard_no_image;
+                return;
+            }
+
+            string filePath = await Task.Run(() => SaveClipboardImage(image));
+            if (string.IsNullOrWhiteSpace(OutputFolderPath))
+            {
+                OutputFolderPath = GetDefaultOutputFolder();
+            }
+            AddFiles([filePath]);
+        }
+        catch (Exception ex)
+        {
+            ToolsDiagnostics.ReportWarning(nameof(ImageResizerViewModel), "Failed to paste image from clipboard.", ex);
+            Message = ex.Message;
+        }
+    }
+
     public void AddFiles(IEnumerable<string>? files)
     {
         if (files == null)
@@ -346,6 +388,27 @@ public sealed partial class ImageResizerViewModel : ViewModelBase, IDisposable
 
     private ImageResizeOutputFormat GetOutputFormat() =>
         (ImageResizeOutputFormat)Math.Clamp(SelectedOutputFormatIndex, 0, 1);
+
+    private static string SaveClipboardImage(SKBitmap image)
+    {
+        string folder = Path.Combine(Path.GetTempPath(), "ShareX");
+        Directory.CreateDirectory(folder);
+        string baseName = $"Clipboard {DateTime.Now:yyyy-MM-dd HH-mm-ss}";
+        string filePath = Path.Combine(folder, baseName + ".png");
+        for (int index = 2; File.Exists(filePath); index++)
+        {
+            filePath = Path.Combine(folder, $"{baseName} ({index}).png");
+        }
+
+        SkiaImageHelpers.Save(image, filePath, SKEncodedImageFormat.Png);
+        return filePath;
+    }
+
+    private static string GetDefaultOutputFolder()
+    {
+        string pictures = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures);
+        return Directory.Exists(pictures) ? pictures : Path.GetTempPath();
+    }
 
     private static List<string> ResizeImages(IEnumerable<string> imageFiles, int width, int height,
         ImageResizeMode mode, ImageResizeOutputFormat format, int quality, Color backgroundColor,

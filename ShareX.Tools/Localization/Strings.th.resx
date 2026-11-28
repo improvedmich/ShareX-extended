@@ -1103,6 +1103,9 @@
   <data name="ImageConverterWindow_WebPLossless" xml:space="preserve">
     <value>ไม่สูญเสียคุณภาพ</value>
   </data>
+  <data name="ImageResizerWindow_Clipboard_no_image" xml:space="preserve">
+    <value>คลิปบอร์ด ไม่ มี รูปภาพ.</value>
+  </data>
   <data name="ImageResizerWindow_Fill" xml:space="preserve">
     <value>เติมเต็ม</value>
   </data>
@@ -1111,6 +1114,9 @@
   </data>
   <data name="ImageResizerWindow_Image_resizer" xml:space="preserve">
     <value>เครื่องมือปรับขนาดภาพ</value>
+  </data>
+  <data name="ImageResizerWindow_Paste" xml:space="preserve">
+    <value>วาง</value>
   </data>
   <data name="ImageResizerWindow_Resize_image" xml:space="preserve">
     <value>ปรับขนาดรูปภาพ</value>
