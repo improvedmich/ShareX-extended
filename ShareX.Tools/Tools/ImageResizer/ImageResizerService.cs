@@ -69,6 +69,43 @@ public static class ImageResizerService
         return output;
     }
 
+    public static SKBitmap Resize(SKBitmap source, decimal scaleFactor, ImageResizeMode mode)
+    {
+        ArgumentNullException.ThrowIfNull(source);
+        Size target = GetScaledSize(source.Width, source.Height, scaleFactor);
+        return Resize(source, target.Width, target.Height, mode);
+    }
+
+    public static Size GetScaledSize(int width, int height, decimal scaleFactor) => new(
+        Math.Max(1, (int)Math.Round(width * (double)scaleFactor)),
+        Math.Max(1, (int)Math.Round(height * (double)scaleFactor)));
+
+    public static bool TryGetImageSize(string filePath, out Size size)
+    {
+        size = Size.Empty;
+        try
+        {
+            using SKCodec? codec = SKCodec.Create(filePath);
+            if (codec == null)
+            {
+                return false;
+            }
+
+            SKImageInfo info = codec.Info;
+            if (info.Width < 1 || info.Height < 1)
+            {
+                return false;
+            }
+
+            size = new Size(info.Width, info.Height);
+            return true;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
     public static byte[] CreatePreview(string filePath, int width, int height, ImageResizeMode mode,
         ImageResizeOutputFormat format, int jpegQuality, Color backgroundColor)
     {
@@ -78,7 +115,26 @@ public static class ImageResizerService
             return [];
         }
 
-        Size previewSize = GetPreviewSize(width, height);
+        return CreatePreview(source, new Size(width, height), mode, format, jpegQuality, backgroundColor);
+    }
+
+    public static byte[] CreatePreviewScaled(string filePath, decimal scaleFactor, ImageResizeMode mode,
+        ImageResizeOutputFormat format, int jpegQuality, Color backgroundColor)
+    {
+        using SKBitmap? source = SkiaImageHelpers.LoadImage(filePath);
+        if (source == null)
+        {
+            return [];
+        }
+
+        Size target = GetScaledSize(source.Width, source.Height, scaleFactor);
+        return CreatePreview(source, target, mode, format, jpegQuality, backgroundColor);
+    }
+
+    private static byte[] CreatePreview(SKBitmap source, Size target, ImageResizeMode mode,
+        ImageResizeOutputFormat format, int jpegQuality, Color backgroundColor)
+    {
+        Size previewSize = GetPreviewSize(target.Width, target.Height);
         using SKBitmap output = Resize(source, previewSize.Width, previewSize.Height, mode);
         using MemoryStream stream = new();
         Save(output, stream, format, jpegQuality, backgroundColor);

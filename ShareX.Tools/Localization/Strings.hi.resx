@@ -1124,6 +1124,9 @@
   <data name="ImageResizerWindow_Resize_mode" xml:space="preserve">
     <value>आकार बदलने का मोड</value>
   </data>
+  <data name="ImageResizerWindow_Scale_factor" xml:space="preserve">
+    <value>मापक्रम गुणक</value>
+  </data>
   <data name="ImageResizerWindow_Stretch" xml:space="preserve">
     <value>फैलाएँ</value>
   </data>

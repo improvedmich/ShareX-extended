@@ -1124,6 +1124,9 @@ Jalur file: {0}</value>
   <data name="ImageResizerWindow_Resize_mode" xml:space="preserve">
     <value>Mode pengubahan ukuran</value>
   </data>
+  <data name="ImageResizerWindow_Scale_factor" xml:space="preserve">
+    <value>Faktor skala</value>
+  </data>
   <data name="ImageResizerWindow_Stretch" xml:space="preserve">
     <value>Regangkan</value>
   </data>

@@ -39,6 +39,8 @@ public sealed partial class ImageResizerViewModel : ViewModelBase, IDisposable
     private readonly HashSet<string> _selectedImages = [];
     private CancellationTokenSource? _previewCancellationTokenSource;
     private int _previewVersion;
+    private int _outputWidth;
+    private int _outputHeight;
     private bool _isDisposed;
 
     public ObservableCollection<string> Images { get; } = [];
@@ -51,6 +53,13 @@ public sealed partial class ImageResizerViewModel : ViewModelBase, IDisposable
 
     [ObservableProperty]
     private decimal _height = 1080;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(UseCustomSize))]
+    private decimal _scaleFactor = 1;
+
+    [ObservableProperty]
+    private int _scaleFactorIndex = 2;
 
     [ObservableProperty]
     private int _selectedResizeModeIndex = (int)ImageResizeMode.Fit;
@@ -95,6 +104,18 @@ public sealed partial class ImageResizerViewModel : ViewModelBase, IDisposable
         Localization.Strings.ImageResizerWindow_Stretch
     ];
 
+    private static readonly decimal[] ScaleFactorValues = [0.25m, 0.5m, 1m, 2m, 4m, 8m];
+
+    public IReadOnlyList<string> ScaleFactorOptions { get; } =
+    [
+        "0.25×",
+        "0.5×",
+        "1×",
+        "2×",
+        "4×",
+        "8×"
+    ];
+
     public IReadOnlyList<string> OutputFormatOptions { get; } = ["PNG", "JPEG"];
 
     public bool HasImages => Images.Count > 0;
@@ -104,11 +125,15 @@ public sealed partial class ImageResizerViewModel : ViewModelBase, IDisposable
     public bool CanRemove => _selectedImages.Count > 0 || SelectedImage != null;
     public bool CanResize => !IsBusy && HasImages && Width > 0 && Height > 0 &&
         Directory.Exists(OutputFolderPath) && !string.IsNullOrWhiteSpace(OutputFileName);
+    public decimal ScaleFactorValue => ScaleFactorValues[Math.Clamp(ScaleFactorIndex, 0, ScaleFactorValues.Length - 1)];
+    public bool UseCustomSize => ScaleFactor == 1;
     public string ImageCountText => string.Format(Images.Count == 1
         ? Localization.Strings.ImageThumbnailerViewModel_One_image
         : Localization.Strings.ImageThumbnailerViewModel_Image_count, Images.Count);
     public string PreviewFilePath => SelectedImage ?? Images.FirstOrDefault() ?? string.Empty;
-    public string PreviewSizeText => $"{(int)Width} × {(int)Height}";
+    public string PreviewSizeText => _outputWidth > 0 && _outputHeight > 0
+        ? $"{_outputWidth} × {_outputHeight}"
+        : $"{(int)Width} × {(int)Height}";
 
     [RelayCommand]
     private async Task AddAsync()
@@ -236,8 +261,9 @@ public sealed partial class ImageResizerViewModel : ViewModelBase, IDisposable
         }
 
         string[] imageFiles = Images.ToArray();
-        int width = (int)Width;
-        int height = (int)Height;
+        int width = Math.Max(1, (int)Width);
+        int height = Math.Max(1, (int)Height);
+        decimal? scaleFactor = UseCustomSize ? null : ScaleFactor;
         ImageResizeMode mode = GetResizeMode();
         ImageResizeOutputFormat format = GetOutputFormat();
         int quality = (int)Quality;
@@ -250,7 +276,7 @@ public sealed partial class ImageResizerViewModel : ViewModelBase, IDisposable
         try
         {
             List<string> outputFiles = await Task.Run(() => ResizeImages(imageFiles, width, height,
-                mode, format, quality, backgroundColor, outputFolderPath, outputFileName));
+                scaleFactor, mode, format, quality, backgroundColor, outputFolderPath, outputFileName));
             if (outputFiles.Count > 0)
             {
                 FileHelpers.OpenFolderWithFile(outputFiles[0]);
@@ -276,6 +302,8 @@ public sealed partial class ImageResizerViewModel : ViewModelBase, IDisposable
     partial void OnWidthChanged(decimal value) => NotifyOptionsChanged();
     partial void OnHeightChanged(decimal value) => NotifyOptionsChanged();
     partial void OnSelectedResizeModeIndexChanged(int value) => NotifyOptionsChanged();
+    partial void OnScaleFactorIndexChanged(int value) => ScaleFactor = ScaleFactorValue;
+    partial void OnScaleFactorChanged(decimal value) => NotifyOptionsChanged();
     partial void OnSelectedOutputFormatIndexChanged(int value) => NotifyOptionsChanged();
     partial void OnQualityChanged(decimal value) => NotifyOptionsChanged();
     partial void OnBackgroundColorChanged(AvaloniaColor value) => NotifyOptionsChanged();
@@ -323,6 +351,7 @@ public sealed partial class ImageResizerViewModel : ViewModelBase, IDisposable
         if (_isDisposed || string.IsNullOrWhiteSpace(filePath) || !File.Exists(filePath) || Width < 1 || Height < 1)
         {
             ReplacePreview(null);
+            SetOutputSize(0, 0);
             IsPreviewLoading = false;
             return;
         }
@@ -331,26 +360,43 @@ public sealed partial class ImageResizerViewModel : ViewModelBase, IDisposable
         try
         {
             await Task.Delay(100, cancellationToken);
-            int width = (int)Width;
-            int height = (int)Height;
+            decimal? scaleFactor = UseCustomSize ? null : ScaleFactor;
+            int width = Math.Max(1, (int)Width);
+            int height = Math.Max(1, (int)Height);
             ImageResizeMode mode = GetResizeMode();
             ImageResizeOutputFormat format = GetOutputFormat();
             int quality = (int)Quality;
             Color backgroundColor = ToDrawingColor(BackgroundColor);
-            byte[] previewBytes = await Task.Run(() => ImageResizerService.CreatePreview(filePath,
-                width, height, mode, format, quality, backgroundColor), cancellationToken);
+            (byte[] PreviewBytes, Size Target) result = await Task.Run(() =>
+            {
+                if (scaleFactor is decimal scale)
+                {
+                    Size target = ImageResizerService.TryGetImageSize(filePath, out Size sourceSize)
+                        ? ImageResizerService.GetScaledSize(sourceSize.Width, sourceSize.Height, scale)
+                        : new Size(width, height);
+                    byte[] bytes = ImageResizerService.CreatePreviewScaled(filePath, scale,
+                        mode, format, quality, backgroundColor);
+                    return (bytes, target);
+                }
+
+                byte[] preview = ImageResizerService.CreatePreview(filePath, width, height,
+                    mode, format, quality, backgroundColor);
+                return (preview, new Size(width, height));
+            }, cancellationToken);
             cancellationToken.ThrowIfCancellationRequested();
 
             AvaloniaBitmap? preview = null;
-            if (previewBytes.Length > 0)
+            if (result.PreviewBytes.Length > 0)
             {
-                using MemoryStream stream = new(previewBytes, writable: false);
+                using MemoryStream stream = new(result.PreviewBytes, writable: false);
                 preview = new AvaloniaBitmap(stream);
             }
 
             if (version == _previewVersion && !_isDisposed)
             {
                 ReplacePreview(preview);
+                SetOutputSize(result.PreviewBytes.Length > 0 ? result.Target.Width : 0,
+                    result.PreviewBytes.Length > 0 ? result.Target.Height : 0);
             }
             else
             {
@@ -365,6 +411,7 @@ public sealed partial class ImageResizerViewModel : ViewModelBase, IDisposable
             if (version == _previewVersion && !_isDisposed)
             {
                 ReplacePreview(null);
+                SetOutputSize(0, 0);
                 ToolsDiagnostics.ReportWarning(nameof(ImageResizerViewModel), "Failed to create resize preview.", ex);
             }
         }
@@ -381,6 +428,18 @@ public sealed partial class ImageResizerViewModel : ViewModelBase, IDisposable
     {
         PreviewImage?.Dispose();
         PreviewImage = preview;
+    }
+
+    private void SetOutputSize(int width, int height)
+    {
+        if (_outputWidth == width && _outputHeight == height)
+        {
+            return;
+        }
+
+        _outputWidth = width;
+        _outputHeight = height;
+        OnPropertyChanged(nameof(PreviewSizeText));
     }
 
     private ImageResizeMode GetResizeMode() =>
@@ -411,7 +470,7 @@ public sealed partial class ImageResizerViewModel : ViewModelBase, IDisposable
     }
 
     private static List<string> ResizeImages(IEnumerable<string> imageFiles, int width, int height,
-        ImageResizeMode mode, ImageResizeOutputFormat format, int quality, Color backgroundColor,
+        decimal? scaleFactor, ImageResizeMode mode, ImageResizeOutputFormat format, int quality, Color backgroundColor,
         string outputFolderPath, string outputFileName)
     {
         List<string> outputFiles = [];
@@ -430,7 +489,9 @@ public sealed partial class ImageResizerViewModel : ViewModelBase, IDisposable
                 continue;
             }
 
-            using SKBitmap output = ImageResizerService.Resize(source, width, height, mode);
+            using SKBitmap output = scaleFactor is decimal scale
+                ? ImageResizerService.Resize(source, scale, mode)
+                : ImageResizerService.Resize(source, width, height, mode);
             string outputPath = Path.Combine(outputFolderPath,
                 InputFileNameParser.Parse(outputFileName, filePath));
             outputPath = Path.ChangeExtension(outputPath, extension);

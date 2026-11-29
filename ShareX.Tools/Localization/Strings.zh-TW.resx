@@ -1124,6 +1124,9 @@
   <data name="ImageResizerWindow_Resize_mode" xml:space="preserve">
     <value>調整大小模式</value>
   </data>
+  <data name="ImageResizerWindow_Scale_factor" xml:space="preserve">
+    <value>縮放係數</value>
+  </data>
   <data name="ImageResizerWindow_Stretch" xml:space="preserve">
     <value>拉伸</value>
   </data>

@@ -1124,6 +1124,9 @@ Bestandspad: {0}</value>
   <data name="ImageResizerWindow_Resize_mode" xml:space="preserve">
     <value>Modus voor formaat wijzigen</value>
   </data>
+  <data name="ImageResizerWindow_Scale_factor" xml:space="preserve">
+    <value>Schaalfactor</value>
+  </data>
   <data name="ImageResizerWindow_Stretch" xml:space="preserve">
     <value>Uitrekken</value>
   </data>

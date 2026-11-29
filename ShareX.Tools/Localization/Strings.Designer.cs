@@ -3247,6 +3247,15 @@ namespace ShareX.Tools.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Scale factor.
+        /// </summary>
+        public static string ImageResizerWindow_Scale_factor {
+            get {
+                return ResourceManager.GetString("ImageResizerWindow_Scale_factor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Stretch.
         /// </summary>
         public static string ImageResizerWindow_Stretch {

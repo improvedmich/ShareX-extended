@@ -1124,6 +1124,9 @@ Chemin du fichier : {0}</value>
   <data name="ImageResizerWindow_Resize_mode" xml:space="preserve">
     <value>Mode de redimensionnement</value>
   </data>
+  <data name="ImageResizerWindow_Scale_factor" xml:space="preserve">
+    <value>Facteur d’échelle</value>
+  </data>
   <data name="ImageResizerWindow_Stretch" xml:space="preserve">
     <value>Étirer</value>
   </data>

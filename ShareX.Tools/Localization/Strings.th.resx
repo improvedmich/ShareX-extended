@@ -1124,6 +1124,9 @@
   <data name="ImageResizerWindow_Resize_mode" xml:space="preserve">
     <value>โหมดปรับขนาด</value>
   </data>
+  <data name="ImageResizerWindow_Scale_factor" xml:space="preserve">
+    <value>ตัวคูณมาตราส่วน</value>
+  </data>
   <data name="ImageResizerWindow_Stretch" xml:space="preserve">
     <value>ยืด</value>
   </data>

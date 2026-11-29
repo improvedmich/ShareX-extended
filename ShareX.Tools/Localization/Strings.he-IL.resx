@@ -1124,6 +1124,9 @@
   <data name="ImageResizerWindow_Resize_mode" xml:space="preserve">
     <value>מצב שינוי גודל</value>
   </data>
+  <data name="ImageResizerWindow_Scale_factor" xml:space="preserve">
+    <value>גורם קנה מידה</value>
+  </data>
   <data name="ImageResizerWindow_Stretch" xml:space="preserve">
     <value>מתיחה</value>
   </data>
