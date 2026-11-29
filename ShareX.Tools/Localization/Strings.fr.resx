@@ -1106,6 +1106,15 @@ Chemin du fichier : {0}</value>
   <data name="ImageResizerWindow_Clipboard_no_image" xml:space="preserve">
     <value>Le presse-papiers ne contient aucune image.</value>
   </data>
+  <data name="ImageResizerWindow_Copied_to_clipboard" xml:space="preserve">
+    <value>Copié dans le presse-papiers</value>
+  </data>
+  <data name="ImageResizerWindow_Copy_failed" xml:space="preserve">
+    <value>Impossible de copier l’image dans le presse-papiers.</value>
+  </data>
+  <data name="ImageResizerWindow_Copy_to_clipboard" xml:space="preserve">
+    <value>Copier dans le presse-papiers</value>
+  </data>
   <data name="ImageResizerWindow_Fill" xml:space="preserve">
     <value>Remplir</value>
   </data>

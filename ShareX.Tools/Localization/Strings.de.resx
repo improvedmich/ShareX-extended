@@ -1106,6 +1106,15 @@ Dateipfad: {0}</value>
   <data name="ImageResizerWindow_Clipboard_no_image" xml:space="preserve">
     <value>Die Zwischenablage enthält kein Bild.</value>
   </data>
+  <data name="ImageResizerWindow_Copied_to_clipboard" xml:space="preserve">
+    <value>In die Zwischenablage kopiert</value>
+  </data>
+  <data name="ImageResizerWindow_Copy_failed" xml:space="preserve">
+    <value>Das Bild konnte nicht in die Zwischenablage kopiert werden.</value>
+  </data>
+  <data name="ImageResizerWindow_Copy_to_clipboard" xml:space="preserve">
+    <value>In die Zwischenablage kopieren</value>
+  </data>
   <data name="ImageResizerWindow_Fill" xml:space="preserve">
     <value>Ausfüllen</value>
   </data>

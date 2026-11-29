@@ -88,14 +88,22 @@ public partial class ImageResizerWindow : Window
 
     private void OnKeyDown(object? sender, KeyEventArgs e)
     {
-        // Text fields keep their own Ctrl+V handling.
-        if (e.Handled || e.Key != Key.V || e.KeyModifiers != KeyModifiers.Control || e.Source is TextBox)
+        // Text fields keep their own Ctrl+C and Ctrl+V handling.
+        if (e.Handled || e.Source is TextBox)
         {
             return;
         }
 
-        _viewModel.PasteFromClipboardCommand.Execute(null);
-        e.Handled = true;
+        if (e.Key == Key.V && e.KeyModifiers == KeyModifiers.Control)
+        {
+            _viewModel.PasteFromClipboardCommand.Execute(null);
+            e.Handled = true;
+        }
+        else if (e.Key == Key.C && e.KeyModifiers == KeyModifiers.Control)
+        {
+            _viewModel.CopyToClipboardCommand.Execute(null);
+            e.Handled = true;
+        }
     }
 
     private void OnSelectionChanged(object? sender, SelectionChangedEventArgs e)

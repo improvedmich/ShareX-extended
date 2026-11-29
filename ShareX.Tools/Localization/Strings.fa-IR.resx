@@ -1106,6 +1106,15 @@
   <data name="ImageResizerWindow_Clipboard_no_image" xml:space="preserve">
     <value>حافظه موقت تصویری ندارد.</value>
   </data>
+  <data name="ImageResizerWindow_Copied_to_clipboard" xml:space="preserve">
+    <value>در کلیپ‌بورد کپی شد</value>
+  </data>
+  <data name="ImageResizerWindow_Copy_failed" xml:space="preserve">
+    <value>کپی تصویر در کلیپ‌بورد ناموفق بود.</value>
+  </data>
+  <data name="ImageResizerWindow_Copy_to_clipboard" xml:space="preserve">
+    <value>کپی در کلیپ‌بورد</value>
+  </data>
   <data name="ImageResizerWindow_Fill" xml:space="preserve">
     <value>پر کردن</value>
   </data>

@@ -1106,6 +1106,15 @@
   <data name="ImageResizerWindow_Clipboard_no_image" xml:space="preserve">
     <value>Буфер обміну не містить зображення.</value>
   </data>
+  <data name="ImageResizerWindow_Copied_to_clipboard" xml:space="preserve">
+    <value>Скопійовано в буфер обміну</value>
+  </data>
+  <data name="ImageResizerWindow_Copy_failed" xml:space="preserve">
+    <value>Не вдалося скопіювати зображення в буфер обміну.</value>
+  </data>
+  <data name="ImageResizerWindow_Copy_to_clipboard" xml:space="preserve">
+    <value>Копіювати в буфер обміну</value>
+  </data>
   <data name="ImageResizerWindow_Fill" xml:space="preserve">
     <value>Заповнити</value>
   </data>

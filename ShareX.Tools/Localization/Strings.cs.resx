@@ -1106,6 +1106,15 @@ Cesta k souboru: {0}</value>
   <data name="ImageResizerWindow_Clipboard_no_image" xml:space="preserve">
     <value>Schránka neobsahuje obrázek.</value>
   </data>
+  <data name="ImageResizerWindow_Copied_to_clipboard" xml:space="preserve">
+    <value>Zkopírováno do schránky</value>
+  </data>
+  <data name="ImageResizerWindow_Copy_failed" xml:space="preserve">
+    <value>Obrázek se nepodařilo zkopírovat do schránky.</value>
+  </data>
+  <data name="ImageResizerWindow_Copy_to_clipboard" xml:space="preserve">
+    <value>Kopírovat do schránky</value>
+  </data>
   <data name="ImageResizerWindow_Fill" xml:space="preserve">
     <value>Vyplnit</value>
   </data>

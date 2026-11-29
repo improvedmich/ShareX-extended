@@ -1106,6 +1106,15 @@ Bestandspad: {0}</value>
   <data name="ImageResizerWindow_Clipboard_no_image" xml:space="preserve">
     <value>Het klembord bevat geen afbeelding.</value>
   </data>
+  <data name="ImageResizerWindow_Copied_to_clipboard" xml:space="preserve">
+    <value>Gekopieerd naar klembord</value>
+  </data>
+  <data name="ImageResizerWindow_Copy_failed" xml:space="preserve">
+    <value>De afbeelding kon niet naar het klembord worden gekopieerd.</value>
+  </data>
+  <data name="ImageResizerWindow_Copy_to_clipboard" xml:space="preserve">
+    <value>Naar klembord kopiëren</value>
+  </data>
   <data name="ImageResizerWindow_Fill" xml:space="preserve">
     <value>Vullen</value>
   </data>

@@ -1106,6 +1106,15 @@
   <data name="ImageResizerWindow_Clipboard_no_image" xml:space="preserve">
     <value>क्लिपबोर्ड में कोई छवि नहीं है।</value>
   </data>
+  <data name="ImageResizerWindow_Copied_to_clipboard" xml:space="preserve">
+    <value>क्लिपबोर्ड पर कॉपी किया गया</value>
+  </data>
+  <data name="ImageResizerWindow_Copy_failed" xml:space="preserve">
+    <value>छवि को क्लिपबोर्ड पर कॉपी नहीं किया जा सका।</value>
+  </data>
+  <data name="ImageResizerWindow_Copy_to_clipboard" xml:space="preserve">
+    <value>क्लिपबोर्ड पर कॉपी करें</value>
+  </data>
   <data name="ImageResizerWindow_Fill" xml:space="preserve">
     <value>भरें</value>
   </data>

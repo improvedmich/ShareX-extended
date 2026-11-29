@@ -1106,6 +1106,15 @@ Filsti: {0}</value>
   <data name="ImageResizerWindow_Clipboard_no_image" xml:space="preserve">
     <value>Udklipsholder indeholder intet billede.</value>
   </data>
+  <data name="ImageResizerWindow_Copied_to_clipboard" xml:space="preserve">
+    <value>Kopieret til udklipsholderen</value>
+  </data>
+  <data name="ImageResizerWindow_Copy_failed" xml:space="preserve">
+    <value>Billedet kunne ikke kopieres til udklipsholderen.</value>
+  </data>
+  <data name="ImageResizerWindow_Copy_to_clipboard" xml:space="preserve">
+    <value>Kopiér til udklipsholder</value>
+  </data>
   <data name="ImageResizerWindow_Fill" xml:space="preserve">
     <value>Fyld</value>
   </data>

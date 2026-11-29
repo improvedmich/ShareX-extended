@@ -1106,6 +1106,15 @@
   <data name="ImageResizerWindow_Clipboard_no_image" xml:space="preserve">
     <value>剪貼簿不含影像。</value>
   </data>
+  <data name="ImageResizerWindow_Copied_to_clipboard" xml:space="preserve">
+    <value>已複製到剪貼簿</value>
+  </data>
+  <data name="ImageResizerWindow_Copy_failed" xml:space="preserve">
+    <value>無法將影像複製到剪貼簿。</value>
+  </data>
+  <data name="ImageResizerWindow_Copy_to_clipboard" xml:space="preserve">
+    <value>複製到剪貼簿</value>
+  </data>
   <data name="ImageResizerWindow_Fill" xml:space="preserve">
     <value>填滿</value>
   </data>

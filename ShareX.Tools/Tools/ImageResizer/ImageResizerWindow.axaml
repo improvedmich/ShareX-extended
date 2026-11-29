@@ -202,13 +202,21 @@
                 </StackPanel>
             </Grid>
 
-            <Button Grid.Row="1" Command="{Binding ResizeCommand}" IsEnabled="{Binding CanResize}"
-                    HorizontalAlignment="Right">
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                    <iconControls:IconPresenter Icon="{x:Static icons:AppIcons.Resize}"/>
-                    <TextBlock Text="{x:Static localization:Strings.ImageResizerWindow_Resize_image}"/>
-                </StackPanel>
-            </Button>
+            <Grid Grid.Row="1" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                <Button Grid.Column="1" Command="{Binding CopyToClipboardCommand}"
+                        IsEnabled="{Binding CanCopyToClipboard}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <iconControls:IconPresenter Icon="{x:Static icons:AppIcons.ClipboardCopy}"/>
+                        <TextBlock Text="{x:Static localization:Strings.ImageResizerWindow_Copy_to_clipboard}"/>
+                    </StackPanel>
+                </Button>
+                <Button Grid.Column="2" Command="{Binding ResizeCommand}" IsEnabled="{Binding CanResize}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <iconControls:IconPresenter Icon="{x:Static icons:AppIcons.Resize}"/>
+                        <TextBlock Text="{x:Static localization:Strings.ImageResizerWindow_Resize_image}"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
         </Grid>
     </Grid>
 </Window>

@@ -76,6 +76,35 @@ public static class ImageResizerService
         return Resize(source, target.Width, target.Height, mode);
     }
 
+    /// <summary>
+    /// Produces the resized image for the clipboard without writing anything to disk: the same bitmap
+    /// a save would write, including the background flattening that JPEG output performs.
+    /// Returns null when the file cannot be decoded.
+    /// </summary>
+    public static SKBitmap? CreateClipboardImage(string filePath, int width, int height, decimal? scaleFactor,
+        ImageResizeMode mode, ImageResizeOutputFormat format, Color backgroundColor)
+    {
+        using SKBitmap? source = SkiaImageHelpers.LoadImage(filePath);
+        if (source == null)
+        {
+            return null;
+        }
+
+        SKBitmap output = scaleFactor is decimal scale
+            ? Resize(source, scale, mode)
+            : Resize(source, width, height, mode);
+
+        if (format != ImageResizeOutputFormat.Jpeg)
+        {
+            return output;
+        }
+
+        using (output)
+        {
+            return SkiaImageHelpers.FillBackground(output, backgroundColor);
+        }
+    }
+
     public static Size GetScaledSize(int width, int height, decimal scaleFactor) => new(
         Math.Max(1, (int)Math.Round(width * (double)scaleFactor)),
         Math.Max(1, (int)Math.Round(height * (double)scaleFactor)));

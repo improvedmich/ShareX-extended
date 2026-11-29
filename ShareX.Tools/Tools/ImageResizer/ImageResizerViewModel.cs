@@ -125,6 +125,7 @@ public sealed partial class ImageResizerViewModel : ViewModelBase, IDisposable
     public bool CanRemove => _selectedImages.Count > 0 || SelectedImage != null;
     public bool CanResize => !IsBusy && HasImages && Width > 0 && Height > 0 &&
         Directory.Exists(OutputFolderPath) && !string.IsNullOrWhiteSpace(OutputFileName);
+    public bool CanCopyToClipboard => !IsBusy && HasImages && Width > 0 && Height > 0;
     public decimal ScaleFactorValue => ScaleFactorValues[Math.Clamp(ScaleFactorIndex, 0, ScaleFactorValues.Length - 1)];
     public bool UseCustomSize => ScaleFactor == 1;
     public string ImageCountText => string.Format(Images.Count == 1
@@ -293,6 +294,53 @@ public sealed partial class ImageResizerViewModel : ViewModelBase, IDisposable
         }
     }
 
+    [RelayCommand]
+    private async Task CopyToClipboardAsync()
+    {
+        if (!CanCopyToClipboard)
+        {
+            return;
+        }
+
+        string filePath = SelectedImage ?? Images.FirstOrDefault() ?? string.Empty;
+        int width = Math.Max(1, (int)Width);
+        int height = Math.Max(1, (int)Height);
+        decimal? scaleFactor = UseCustomSize ? null : ScaleFactor;
+        ImageResizeMode mode = GetResizeMode();
+        ImageResizeOutputFormat format = GetOutputFormat();
+        Color backgroundColor = ToDrawingColor(BackgroundColor);
+        string fileName = GetClipboardFileName(filePath);
+
+        IsBusy = true;
+        Message = string.Empty;
+        try
+        {
+            using SKBitmap? output = await Task.Run(() =>
+                ImageResizerService.CreateClipboardImage(filePath, width, height, scaleFactor, mode, format,
+                    backgroundColor));
+
+            if (output == null)
+            {
+                Message = Localization.Strings.ImageResizerWindow_Copy_failed;
+                return;
+            }
+
+            Message = ClipboardHelpers.CopyImage(output, fileName)
+                ? Localization.Strings.ImageResizerWindow_Copied_to_clipboard
+                : Localization.Strings.ImageResizerWindow_Copy_failed;
+        }
+        catch (Exception ex)
+        {
+            ToolsDiagnostics.ReportWarning(nameof(ImageResizerViewModel),
+                "Failed to copy the resized image to the clipboard.", ex);
+            Message = ex.Message;
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
+
     partial void OnSelectedImageChanged(string? value)
     {
         OnPropertyChanged(nameof(CanRemove));
@@ -309,7 +357,26 @@ public sealed partial class ImageResizerViewModel : ViewModelBase, IDisposable
     partial void OnBackgroundColorChanged(AvaloniaColor value) => NotifyOptionsChanged();
     partial void OnOutputFolderPathChanged(string value) => NotifyStateChanged();
     partial void OnOutputFileNameChanged(string value) => NotifyStateChanged();
-    partial void OnIsBusyChanged(bool value) => OnPropertyChanged(nameof(CanResize));
+    partial void OnIsBusyChanged(bool value)
+    {
+        OnPropertyChanged(nameof(CanResize));
+        OnPropertyChanged(nameof(CanCopyToClipboard));
+    }
+
+    // Mirrors the file name the saved result would get, so pasted images carry a meaningful name.
+    private string GetClipboardFileName(string filePath)
+    {
+        if (string.IsNullOrEmpty(filePath))
+        {
+            return string.Empty;
+        }
+
+        string extension = GetOutputFormat() == ImageResizeOutputFormat.Jpeg ? "jpg" : "png";
+        string fileName = InputFileNameParser.Parse(OutputFileName, filePath);
+        return string.IsNullOrWhiteSpace(fileName)
+            ? Path.GetFileName(filePath)
+            : Path.ChangeExtension(fileName, extension);
+    }
 
     private void NotifyCollectionChanged()
     {
@@ -318,6 +385,7 @@ public sealed partial class ImageResizerViewModel : ViewModelBase, IDisposable
         OnPropertyChanged(nameof(PreviewFilePath));
         OnPropertyChanged(nameof(CanRemove));
         OnPropertyChanged(nameof(CanResize));
+        OnPropertyChanged(nameof(CanCopyToClipboard));
         Message = string.Empty;
         QueuePreviewRefresh();
     }
@@ -325,6 +393,7 @@ public sealed partial class ImageResizerViewModel : ViewModelBase, IDisposable
     private void NotifyOptionsChanged()
     {
         OnPropertyChanged(nameof(CanResize));
+        OnPropertyChanged(nameof(CanCopyToClipboard));
         OnPropertyChanged(nameof(PreviewSizeText));
         Message = string.Empty;
         QueuePreviewRefresh();

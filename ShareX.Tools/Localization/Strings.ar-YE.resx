@@ -1106,6 +1106,15 @@
   <data name="ImageResizerWindow_Clipboard_no_image" xml:space="preserve">
     <value>لا تحتوي الحافظة على صورة.</value>
   </data>
+  <data name="ImageResizerWindow_Copied_to_clipboard" xml:space="preserve">
+    <value>تم النسخ إلى الحافظة</value>
+  </data>
+  <data name="ImageResizerWindow_Copy_failed" xml:space="preserve">
+    <value>تعذر نسخ الصورة إلى الحافظة.</value>
+  </data>
+  <data name="ImageResizerWindow_Copy_to_clipboard" xml:space="preserve">
+    <value>نسخ إلى الحافظة</value>
+  </data>
   <data name="ImageResizerWindow_Fill" xml:space="preserve">
     <value>تعبئة</value>
   </data>

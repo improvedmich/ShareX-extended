@@ -1106,6 +1106,15 @@
   <data name="ImageResizerWindow_Clipboard_no_image" xml:space="preserve">
     <value>클립보드에 이미지가 없습니다.</value>
   </data>
+  <data name="ImageResizerWindow_Copied_to_clipboard" xml:space="preserve">
+    <value>클립보드에 복사됨</value>
+  </data>
+  <data name="ImageResizerWindow_Copy_failed" xml:space="preserve">
+    <value>이미지를 클립보드에 복사하지 못했습니다.</value>
+  </data>
+  <data name="ImageResizerWindow_Copy_to_clipboard" xml:space="preserve">
+    <value>클립보드에 복사</value>
+  </data>
   <data name="ImageResizerWindow_Fill" xml:space="preserve">
     <value>채우기</value>
   </data>

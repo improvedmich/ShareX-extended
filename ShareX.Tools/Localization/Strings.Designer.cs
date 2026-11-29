@@ -3193,6 +3193,33 @@ namespace ShareX.Tools.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Copied to clipboard.
+        /// </summary>
+        public static string ImageResizerWindow_Copied_to_clipboard {
+            get {
+                return ResourceManager.GetString("ImageResizerWindow_Copied_to_clipboard", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to copy the image to the clipboard..
+        /// </summary>
+        public static string ImageResizerWindow_Copy_failed {
+            get {
+                return ResourceManager.GetString("ImageResizerWindow_Copy_failed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copy to clipboard.
+        /// </summary>
+        public static string ImageResizerWindow_Copy_to_clipboard {
+            get {
+                return ResourceManager.GetString("ImageResizerWindow_Copy_to_clipboard", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Fill.
         /// </summary>
         public static string ImageResizerWindow_Fill {

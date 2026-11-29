@@ -1106,6 +1106,15 @@ Dosya yolu: {0}</value>
   <data name="ImageResizerWindow_Clipboard_no_image" xml:space="preserve">
     <value>Panoda görüntü yok.</value>
   </data>
+  <data name="ImageResizerWindow_Copied_to_clipboard" xml:space="preserve">
+    <value>Panoya kopyalandı</value>
+  </data>
+  <data name="ImageResizerWindow_Copy_failed" xml:space="preserve">
+    <value>Görsel panoya kopyalanamadı.</value>
+  </data>
+  <data name="ImageResizerWindow_Copy_to_clipboard" xml:space="preserve">
+    <value>Panoya kopyala</value>
+  </data>
   <data name="ImageResizerWindow_Fill" xml:space="preserve">
     <value>Doldur</value>
   </data>
