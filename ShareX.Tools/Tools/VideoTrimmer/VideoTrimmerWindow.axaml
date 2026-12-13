@@ -143,7 +143,7 @@
                                 IsVisible="{Binding HasDeletions}">
                         <TextBlock Classes="row-label" Text="{Binding DeletionsText}" MaxWidth="220"
                                    TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
-                        <Button Command="{Binding ClearDeletionsCommand}" Width="32"
+                        <Button Command="{Binding ClearDeletionsCommand}" IsEnabled="{Binding CanBrowse}" Width="32"
                                 ToolTip.Tip="{x:Static loc:Strings.VideoTrimmer_ClearDeletions}"
                                 AutomationProperties.Name="{x:Static loc:Strings.VideoTrimmer_ClearDeletions}">
                             <controls:IconPresenter Icon="{x:Static icons:AppIcons.Eraser}"/>

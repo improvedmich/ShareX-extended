@@ -139,37 +139,18 @@ internal sealed class VideoTrimmerService(string ffmpegPath)
         }
 
         ValidateOutput(input, output, precise);
-
-        // Cuts this close to an edge would leave nothing meaningful, so they are folded into the edge.
-        const double edgeTolerance = 0.05;
-        List<(double Start, double End)> merged = [];
-        foreach (var range in ranges.OrderBy(range => range.Start))
-        {
-            double start = double.IsFinite(range.Start) ? Math.Clamp(range.Start, 0, duration) : 0;
-            double end = double.IsFinite(range.End) ? Math.Clamp(range.End, 0, duration) : 0;
-            if (end - start <= edgeTolerance) continue;
-
-            if (merged.Count > 0 && start <= merged[^1].End + edgeTolerance)
-            {
-                merged[^1] = (merged[^1].Start, Math.Max(merged[^1].End, end));
-            }
-            else
-            {
-                merged.Add((start, end));
-            }
-        }
-
-        if (merged.Count == 0) throw new InvalidOperationException(Strings.VideoTrimmer_NothingToKeep);
+        if (ranges.Count == 0) throw new ArgumentException("At least one deletion range is required.", nameof(ranges));
 
         List<(double Start, double End)> keep = [];
         double cursor = 0;
-        foreach (var range in merged)
+        foreach (var (start, end) in ranges.OrderBy(range => range.Start))
         {
-            if (range.Start - cursor > edgeTolerance) keep.Add((cursor, range.Start));
-            cursor = Math.Max(cursor, range.End);
+            ValidateRange(start, end, duration);
+            if (start > cursor) keep.Add((cursor, start));
+            cursor = Math.Max(cursor, end);
         }
 
-        if (duration - cursor > edgeTolerance) keep.Add((cursor, duration));
+        if (duration > cursor) keep.Add((cursor, duration));
         if (keep.Count == 0) throw new InvalidOperationException(Strings.VideoTrimmer_NothingToKeep);
 
         if (keep.Count == 1)

@@ -354,9 +354,14 @@ public sealed partial class VideoTrimmerViewModel : ViewModelBase, IDisposable
 
         _deletions.Add((start, end));
         _deletions.Sort((left, right) => left.Start.CompareTo(right.Start));
-        for (int i = _deletions.Count - 1; i > 0; i--)
+        for (int i = 1; i < _deletions.Count;)
         {
-            if (_deletions[i].Start > _deletions[i - 1].End) continue;
+            if (_deletions[i].Start > _deletions[i - 1].End)
+            {
+                i++;
+                continue;
+            }
+
             _deletions[i - 1] = (_deletions[i - 1].Start, Math.Max(_deletions[i - 1].End, _deletions[i].End));
             _deletions.RemoveAt(i);
         }
@@ -371,7 +376,7 @@ public sealed partial class VideoTrimmerViewModel : ViewModelBase, IDisposable
     [RelayCommand]
     private void ClearDeletions()
     {
-        if (_deletions.Count == 0) return;
+        if (IsExporting || _disposed || !HasDeletions) return;
         _deletions.Clear();
         NotifyDeletionsChanged();
     }
