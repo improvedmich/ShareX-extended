@@ -5056,6 +5056,15 @@ namespace ShareX.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Add to favorites.
+        /// </summary>
+        public static string MainMenuBuilder_AddToFavorites {
+            get {
+                return ResourceManager.GetString("MainMenuBuilder_AddToFavorites", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Add workflows from Hotkey settings....
         /// </summary>
         public static string MainMenuBuilder_AddWorkflowsFromHotkeySettings {
@@ -5695,6 +5704,15 @@ namespace ShareX.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Remove from favorites.
+        /// </summary>
+        public static string MainMenuBuilder_RemoveFromFavorites {
+            get {
+                return ResourceManager.GetString("MainMenuBuilder_RemoveFromFavorites", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Restart as administrator.
         /// </summary>
         public static string MainMenuBuilder_RestartAsAdministrator {
@@ -5871,6 +5889,15 @@ namespace ShareX.Localization {
         public static string MainMenuBuilder_ToolCategoryData {
             get {
                 return ResourceManager.GetString("MainMenuBuilder_ToolCategoryData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Favorites.
+        /// </summary>
+        public static string MainMenuBuilder_ToolCategoryFavorites {
+            get {
+                return ResourceManager.GetString("MainMenuBuilder_ToolCategoryFavorites", resourceCulture);
             }
         }
         

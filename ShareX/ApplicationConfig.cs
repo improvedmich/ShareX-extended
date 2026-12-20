@@ -121,6 +121,8 @@ namespace ShareX
         public Size ThumbnailSize = new Size(200, 150);
         public ThumbnailViewClickAction ThumbnailClickAction = ThumbnailViewClickAction.Default;
         public List<string> HiddenTools = new List<string>();
+        public List<string> FavoriteTools = new List<string>();
+        public Dictionary<string, List<string>> ToolOrders = new Dictionary<string, List<string>>();
 
         #endregion Main window
 

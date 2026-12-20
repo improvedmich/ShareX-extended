@@ -1727,6 +1727,9 @@ Lütfen başka bir kısayol seçin veya çakışan uygulamayı kapatın ve Share
   <data name="MainMenuBuilder_ActionsToolbar" xml:space="preserve">
     <value>Eylemler araç çubuğu</value>
   </data>
+  <data name="MainMenuBuilder_AddToFavorites" xml:space="preserve">
+    <value>Sık kullanılanlara ekle</value>
+  </data>
   <data name="MainMenuBuilder_AddWorkflowsFromHotkeySettings" xml:space="preserve">
     <value>Kısayol ayarlarından iş akışları ekle...</value>
   </data>
@@ -1940,6 +1943,9 @@ Lütfen başka bir kısayol seçin veya çakışan uygulamayı kapatın ve Share
   <data name="MainMenuBuilder_RemoteStorageBrowser" xml:space="preserve">
     <value>Uzak depolama tarayıcısı...</value>
   </data>
+  <data name="MainMenuBuilder_RemoveFromFavorites" xml:space="preserve">
+    <value>Sık kullanılanlardan kaldır</value>
+  </data>
   <data name="MainMenuBuilder_RestartAsAdministrator" xml:space="preserve">
     <value>Yönetici olarak yeniden başlat</value>
   </data>
@@ -1999,6 +2005,9 @@ Lütfen başka bir kısayol seçin veya çakışan uygulamayı kapatın ve Share
   </data>
   <data name="MainMenuBuilder_ToolCategoryData" xml:space="preserve">
     <value>Veri ve metin</value>
+  </data>
+  <data name="MainMenuBuilder_ToolCategoryFavorites" xml:space="preserve">
+    <value>Sık Kullanılanlar</value>
   </data>
   <data name="MainMenuBuilder_ToolCategoryImages" xml:space="preserve">
     <value>Görseller</value>

@@ -1729,6 +1729,9 @@ Vælg en anden genvejstast, eller afslut det program, der forårsager konflikten
   <data name="MainMenuBuilder_ActionsToolbar" xml:space="preserve">
     <value>Handlingsværktøjslinje</value>
   </data>
+  <data name="MainMenuBuilder_AddToFavorites" xml:space="preserve">
+    <value>Tilføj til favoritter</value>
+  </data>
   <data name="MainMenuBuilder_AddWorkflowsFromHotkeySettings" xml:space="preserve">
     <value>Tilføj arbejdsforløb fra genvejstastindstillingerne...</value>
   </data>
@@ -1942,6 +1945,9 @@ Vælg en anden genvejstast, eller afslut det program, der forårsager konflikten
   <data name="MainMenuBuilder_RemoteStorageBrowser" xml:space="preserve">
     <value>Fjernlagringsbrowser...</value>
   </data>
+  <data name="MainMenuBuilder_RemoveFromFavorites" xml:space="preserve">
+    <value>Fjern fra favoritter</value>
+  </data>
   <data name="MainMenuBuilder_RestartAsAdministrator" xml:space="preserve">
     <value>Genstart som administrator</value>
   </data>
@@ -2001,6 +2007,9 @@ Vælg en anden genvejstast, eller afslut det program, der forårsager konflikten
   </data>
   <data name="MainMenuBuilder_ToolCategoryData" xml:space="preserve">
     <value>Data og tekst</value>
+  </data>
+  <data name="MainMenuBuilder_ToolCategoryFavorites" xml:space="preserve">
+    <value>Favoritter</value>
   </data>
   <data name="MainMenuBuilder_ToolCategoryImages" xml:space="preserve">
     <value>Billeder</value>

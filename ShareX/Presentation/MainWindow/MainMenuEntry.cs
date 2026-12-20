@@ -187,11 +187,28 @@ internal sealed class MainNavigationSection
 internal sealed class MainMenuCategory
 {
     public string Header { get; }
+    public string? Key { get; }
     public IReadOnlyList<MainMenuEntry> Entries { get; }
 
     public MainMenuCategory(string header, IReadOnlyList<MainMenuEntry> entries)
+        : this(header, entries, null)
+    {
+    }
+
+    public MainMenuCategory(string header, IReadOnlyList<MainMenuEntry> entries, string? key)
+        : this(header, entries, key, sortByHeader: true)
+    {
+    }
+
+    private MainMenuCategory(string header, IReadOnlyList<MainMenuEntry> entries, string? key, bool sortByHeader)
     {
         Header = header;
-        Entries = entries.OrderBy(entry => entry.Header, StringComparer.CurrentCultureIgnoreCase).ToArray();
+        Key = key;
+        Entries = sortByHeader
+            ? entries.OrderBy(entry => entry.Header, StringComparer.CurrentCultureIgnoreCase).ToArray()
+            : entries.ToArray();
     }
+
+    internal static MainMenuCategory WithEntryOrder(string header, IReadOnlyList<MainMenuEntry> entries, string key) =>
+        new(header, entries, key, sortByHeader: false);
 }

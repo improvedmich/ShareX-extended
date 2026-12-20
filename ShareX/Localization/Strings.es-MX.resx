@@ -1727,6 +1727,9 @@ Por favor seleccione un atajo de teclado diferente o salga de la aplicación que
   <data name="MainMenuBuilder_ActionsToolbar" xml:space="preserve">
     <value>Barra de herramientas de acciones</value>
   </data>
+  <data name="MainMenuBuilder_AddToFavorites" xml:space="preserve">
+    <value>Añadir a favoritos</value>
+  </data>
   <data name="MainMenuBuilder_AddWorkflowsFromHotkeySettings" xml:space="preserve">
     <value>Añadir flujos de trabajo desde la configuración de teclas de acceso rápido...</value>
   </data>
@@ -1940,6 +1943,9 @@ Por favor seleccione un atajo de teclado diferente o salga de la aplicación que
   <data name="MainMenuBuilder_RemoteStorageBrowser" xml:space="preserve">
     <value>Navegador de almacenamiento remoto...</value>
   </data>
+  <data name="MainMenuBuilder_RemoveFromFavorites" xml:space="preserve">
+    <value>Quitar de favoritos</value>
+  </data>
   <data name="MainMenuBuilder_RestartAsAdministrator" xml:space="preserve">
     <value>Reiniciar como administrador</value>
   </data>
@@ -1999,6 +2005,9 @@ Por favor seleccione un atajo de teclado diferente o salga de la aplicación que
   </data>
   <data name="MainMenuBuilder_ToolCategoryData" xml:space="preserve">
     <value>Datos y texto</value>
+  </data>
+  <data name="MainMenuBuilder_ToolCategoryFavorites" xml:space="preserve">
+    <value>Favoritos</value>
   </data>
   <data name="MainMenuBuilder_ToolCategoryImages" xml:space="preserve">
     <value>Imágenes</value>

@@ -1730,6 +1730,10 @@ Please select a different hotkey or quit the conflicting application and reopen 
   <data name="MainMenuBuilder_ActionsToolbar" xml:space="preserve">
     <value>Actions toolbar</value>
   </data>
+  <data name="MainMenuBuilder_AddToFavorites" xml:space="preserve">
+    <value>Add to favorites</value>
+    <comment>Tooltip of the star button in the tools grid edit mode: adds the tool to the Favorites category.</comment>
+  </data>
   <data name="MainMenuBuilder_AddWorkflowsFromHotkeySettings" xml:space="preserve">
     <value>Add workflows from Hotkey settings...</value>
   </data>
@@ -1944,6 +1948,10 @@ Please select a different hotkey or quit the conflicting application and reopen 
   <data name="MainMenuBuilder_RemoteStorageBrowser" xml:space="preserve">
     <value>Remote storage browser...</value>
   </data>
+  <data name="MainMenuBuilder_RemoveFromFavorites" xml:space="preserve">
+    <value>Remove from favorites</value>
+    <comment>Tooltip of the star button in the tools grid edit mode: removes the tool from the Favorites category.</comment>
+  </data>
   <data name="MainMenuBuilder_RestartAsAdministrator" xml:space="preserve">
     <value>Restart as administrator</value>
   </data>
@@ -2005,6 +2013,10 @@ Please select a different hotkey or quit the conflicting application and reopen 
   </data>
   <data name="MainMenuBuilder_ToolCategoryData" xml:space="preserve">
     <value>Data &amp; text</value>
+  </data>
+  <data name="MainMenuBuilder_ToolCategoryFavorites" xml:space="preserve">
+    <value>Favorites</value>
+    <comment>Header of the tools category that lists tools marked as favorites.</comment>
   </data>
   <data name="MainMenuBuilder_ToolCategoryImages" xml:space="preserve">
     <value>Images</value>

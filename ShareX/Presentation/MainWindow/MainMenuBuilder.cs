@@ -256,69 +256,138 @@ internal sealed class MainMenuBuilder
         return items;
     }
 
-    private IReadOnlyList<MainMenuCategory> BuildToolCategories() =>
-    [
-        new(Strings.MainMenuBuilder_ToolCategoryScreen,
-        [
-            Tool(nameof(Strings.MainMenuBuilder_ColorPicker), Strings.MainMenuBuilder_ColorPicker, AppIcons.Palette, () => TaskHelpers.ShowColorPickerDialog()),
-            Tool(nameof(Strings.MainMenuBuilder_Ruler), Strings.MainMenuBuilder_Ruler, AppIcons.Measure, () => TaskHelpers.OpenRuler()),
-            Tool(nameof(Strings.MainMenuBuilder_MouseHighlighter), Strings.MainMenuBuilder_MouseHighlighter, AppIcons.MouseHighlighter, () => TaskHelpers.OpenMouseHighlighter()),
-            Tool(nameof(Strings.MainMenuBuilder_PinToScreenDialog), Strings.MainMenuBuilder_PinToScreenDialog, AppIcons.Pin, () => TaskHelpers.PinToScreen()),
-            Tool(nameof(Strings.MainMenuBuilder_ClassicRuler), Strings.MainMenuBuilder_ClassicRuler, AppIcons.Ruler, () => TaskHelpers.OpenClassicRuler()),
-            Tool(nameof(Strings.MainMenuBuilder_ScreenColorPicker), Strings.MainMenuBuilder_ScreenColorPicker, AppIcons.ScreenColorPicker, () => TaskHelpers.OpenScreenColorPicker())
-        ]),
-        new(Strings.MainMenuBuilder_ToolCategoryImages,
-        [
-            Tool(nameof(Strings.MainMenuBuilder_BackgroundRemover), Strings.MainMenuBuilder_BackgroundRemover, AppIcons.BackgroundRemover, () => TaskHelpers.OpenBackgroundRemover()),
-            Tool(nameof(Strings.MainMenuBuilder_IconConverter), Strings.MainMenuBuilder_IconConverter, AppIcons.IconConverter, () => TaskHelpers.OpenIconConverter()),
-            Tool(nameof(Strings.MainMenuBuilder_ImageBeautifier), Strings.MainMenuBuilder_ImageBeautifier, AppIcons.ImageBeautifier, () => TaskHelpers.OpenImageBeautifier()),
-            Tool(nameof(Strings.MainMenuBuilder_ImageCombiner), Strings.MainMenuBuilder_ImageCombiner, AppIcons.Combine, () => TaskHelpers.OpenImageCombiner()),
-            Tool(nameof(Strings.MainMenuBuilder_ImageComparer), Strings.MainMenuBuilder_ImageComparer, AppIcons.ImageComparer, () => TaskHelpers.OpenImageComparer()),
-            Tool(nameof(Strings.MainMenuBuilder_ImageConverter), Strings.MainMenuBuilder_ImageConverter, AppIcons.ImageConverter, () => TaskHelpers.OpenImageConverter()),
-            Tool(nameof(Strings.MainMenuBuilder_ImageEditor), Strings.MainMenuBuilder_ImageEditor, AppIcons.ImageEditor, () => TaskHelpers.OpenImageEditor()),
-            Tool(nameof(Strings.MainMenuBuilder_ImageEffects), Strings.MainMenuBuilder_ImageEffects, AppIcons.MagicWand, () => TaskHelpers.OpenImageEffects()),
-            Tool(nameof(Strings.MainMenuBuilder_ImageResizer), Strings.MainMenuBuilder_ImageResizer, AppIcons.Resize, () => TaskHelpers.OpenImageResizer()),
-            Tool(nameof(Strings.MainMenuBuilder_ImageSplitter), Strings.MainMenuBuilder_ImageSplitter, AppIcons.Split, () => TaskHelpers.OpenImageSplitter()),
-            Tool(nameof(Strings.MainMenuBuilder_ImageThumbnailer), Strings.MainMenuBuilder_ImageThumbnailer, AppIcons.ImageThumbnailer, () => TaskHelpers.OpenImageThumbnailer()),
-            Tool(nameof(Strings.MainMenuBuilder_PhotoEditor), Strings.MainMenuBuilder_PhotoEditor, AppIcons.Layers, () => TaskHelpers.OpenPhotoEditor(),
-                badgeText: Strings.MainMenuBuilder_NewBadge),
-            Tool(nameof(Strings.MainMenuBuilder_PixelEditor), Strings.MainMenuBuilder_PixelEditor, AppIcons.PixelEditor, () => TaskHelpers.OpenPixelEditor(),
-                badgeText: Strings.MainMenuBuilder_NewBadge),
-            Tool(nameof(Strings.MainMenuBuilder_ImageBrowser), Strings.MainMenuBuilder_ImageBrowser, AppIcons.Eye, () => TaskHelpers.OpenImageBrowser()),
-            Tool(nameof(Strings.MainMenuBuilder_ImageViewer), Strings.MainMenuBuilder_ImageViewer, AppIcons.Eye, () => TaskHelpers.OpenImageViewer()),
-            Tool(nameof(Strings.MainMenuBuilder_ImageWatermark), Strings.MainMenuBuilder_ImageWatermark, AppIcons.Stamp, () => TaskHelpers.OpenImageWatermark())
-        ]),
-        new(Strings.MainMenuBuilder_ToolCategoryVideo,
-        [
-            Tool(nameof(Strings.MainMenuBuilder_AnimatedGifMaker), Strings.MainMenuBuilder_AnimatedGifMaker, AppIcons.AnimatedGifMaker, () => TaskHelpers.OpenAnimatedGifMaker()),
-            Tool(nameof(Strings.MainMenuBuilder_AnimatedGifTrimmer), Strings.MainMenuBuilder_AnimatedGifTrimmer, AppIcons.ScissorsFrame, () => TaskHelpers.OpenAnimatedGifTrimmer()),
-            Tool(nameof(Strings.MainMenuBuilder_VideoConverter), Strings.MainMenuBuilder_VideoConverter, AppIcons.VideoConverter, () => TaskHelpers.OpenVideoConverter()),
-            Tool(nameof(Strings.MainMenuBuilder_VideoPlayer), Strings.MainMenuBuilder_VideoPlayer, AppIcons.CirclePlay, () => TaskHelpers.OpenVideoPlayer()),
-            Tool(nameof(Strings.MainMenuBuilder_VideoThumbnailer), Strings.MainMenuBuilder_VideoThumbnailer, AppIcons.Clapperboard, () => TaskHelpers.OpenVideoThumbnailer()),
-            Tool(nameof(Strings.MainMenuBuilder_VideoTrimmer), Strings.MainMenuBuilder_VideoTrimmer, AppIcons.Scissors, () => TaskHelpers.OpenVideoTrimmer())
-        ]),
-        new(Strings.MainMenuBuilder_ToolCategoryData,
-        [
-            Tool(nameof(Strings.MainMenuBuilder_AnalyzeImage), Strings.MainMenuBuilder_AnalyzeImage, AppIcons.Robot, () => TaskHelpers.AnalyzeImage()),
-            Tool(nameof(Strings.MainMenuBuilder_CopyTimestamp), Strings.MainMenuBuilder_CopyTimestamp, AppIcons.Clock, () => TaskHelpers.CopyTimestampToClipboard()),
-            Tool(nameof(Strings.MainMenuBuilder_CopyUUID), Strings.MainMenuBuilder_CopyUUID, AppIcons.Key, () => TaskHelpers.CopyUUIDToClipboard()),
-            Tool(nameof(Strings.MainMenuBuilder_HashChecker), Strings.MainMenuBuilder_HashChecker, AppIcons.Hash, () => TaskHelpers.OpenHashCheck()),
-            Tool(nameof(Strings.MainMenuBuilder_IndexFolder), Strings.MainMenuBuilder_IndexFolder, AppIcons.FolderTree, () => TaskHelpers.OpenDirectoryIndexer()),
-            Tool(nameof(Strings.MainMenuBuilder_DuplicateFinder), Strings.MainMenuBuilder_DuplicateFinder, AppIcons.SearchCheck, () => TaskHelpers.OpenDuplicateFinder()),
-            Tool(nameof(Strings.MainMenuBuilder_Metadata), Strings.MainMenuBuilder_Metadata, AppIcons.Tag, () => TaskHelpers.OpenMetadataWindow()),
-            Tool(nameof(Strings.MainMenuBuilder_OCR), Strings.MainMenuBuilder_OCR, AppIcons.TextRecognition, async () => await TaskHelpers.OCRImage(autoHideMainWindow: !_trayMenu)),
-            Tool(nameof(Strings.MainMenuBuilder_QRCode), Strings.MainMenuBuilder_QRCode, AppIcons.QrCode, () => TaskHelpers.OpenQRCode()),
-            Tool(nameof(Strings.MainMenuBuilder_RemoteStorageBrowser), Strings.MainMenuBuilder_RemoteStorageBrowser, AppIcons.RemoteStorageBrowser, () => TaskHelpers.OpenRemoteStorageBrowser())
-        ]),
-        new(Strings.MainMenuBuilder_ToolCategorySystem,
-        [
-            Tool(nameof(Strings.MainMenuBuilder_BorderlessWindow), Strings.MainMenuBuilder_BorderlessWindow, AppIcons.BorderlessWindow, () => TaskHelpers.OpenBorderlessWindow()),
-            Tool(nameof(Strings.MainMenuBuilder_ClipboardViewer), Strings.MainMenuBuilder_ClipboardViewer, AppIcons.ClipboardViewer, () => TaskHelpers.OpenClipboardViewer()),
-            Tool(nameof(Strings.MainMenuBuilder_InspectWindow), Strings.MainMenuBuilder_InspectWindow, AppIcons.InspectWindow, () => TaskHelpers.OpenInspectWindow()),
-            Tool(nameof(Strings.MainMenuBuilder_MonitorTest), Strings.MainMenuBuilder_MonitorTest, AppIcons.MonitorTest, () => TaskHelpers.OpenMonitorTest()),
-            Tool(nameof(Strings.MainMenuBuilder_NetworkMonitor), Strings.MainMenuBuilder_NetworkMonitor, AppIcons.Activity, () => TaskHelpers.OpenNetworkMonitor())
-        ])
-    ];
+    private IReadOnlyList<MainMenuCategory> BuildToolCategories()
+    {
+        List<MainMenuCategory> categories = new()
+        {
+            new(Strings.MainMenuBuilder_ToolCategoryScreen,
+            [
+                Tool(nameof(Strings.MainMenuBuilder_ColorPicker), Strings.MainMenuBuilder_ColorPicker, AppIcons.Palette, () => TaskHelpers.ShowColorPickerDialog()),
+                Tool(nameof(Strings.MainMenuBuilder_Ruler), Strings.MainMenuBuilder_Ruler, AppIcons.Measure, () => TaskHelpers.OpenRuler()),
+                Tool(nameof(Strings.MainMenuBuilder_MouseHighlighter), Strings.MainMenuBuilder_MouseHighlighter, AppIcons.MouseHighlighter, () => TaskHelpers.OpenMouseHighlighter()),
+                Tool(nameof(Strings.MainMenuBuilder_PinToScreenDialog), Strings.MainMenuBuilder_PinToScreenDialog, AppIcons.Pin, () => TaskHelpers.PinToScreen()),
+                Tool(nameof(Strings.MainMenuBuilder_ClassicRuler), Strings.MainMenuBuilder_ClassicRuler, AppIcons.Ruler, () => TaskHelpers.OpenClassicRuler()),
+                Tool(nameof(Strings.MainMenuBuilder_ScreenColorPicker), Strings.MainMenuBuilder_ScreenColorPicker, AppIcons.ScreenColorPicker, () => TaskHelpers.OpenScreenColorPicker())
+            ], "tools.screen"),
+            new(Strings.MainMenuBuilder_ToolCategoryImages,
+            [
+                Tool(nameof(Strings.MainMenuBuilder_BackgroundRemover), Strings.MainMenuBuilder_BackgroundRemover, AppIcons.BackgroundRemover, () => TaskHelpers.OpenBackgroundRemover()),
+                Tool(nameof(Strings.MainMenuBuilder_IconConverter), Strings.MainMenuBuilder_IconConverter, AppIcons.IconConverter, () => TaskHelpers.OpenIconConverter()),
+                Tool(nameof(Strings.MainMenuBuilder_ImageBeautifier), Strings.MainMenuBuilder_ImageBeautifier, AppIcons.ImageBeautifier, () => TaskHelpers.OpenImageBeautifier()),
+                Tool(nameof(Strings.MainMenuBuilder_ImageCombiner), Strings.MainMenuBuilder_ImageCombiner, AppIcons.Combine, () => TaskHelpers.OpenImageCombiner()),
+                Tool(nameof(Strings.MainMenuBuilder_ImageComparer), Strings.MainMenuBuilder_ImageComparer, AppIcons.ImageComparer, () => TaskHelpers.OpenImageComparer()),
+                Tool(nameof(Strings.MainMenuBuilder_ImageConverter), Strings.MainMenuBuilder_ImageConverter, AppIcons.ImageConverter, () => TaskHelpers.OpenImageConverter()),
+                Tool(nameof(Strings.MainMenuBuilder_ImageEditor), Strings.MainMenuBuilder_ImageEditor, AppIcons.ImageEditor, () => TaskHelpers.OpenImageEditor()),
+                Tool(nameof(Strings.MainMenuBuilder_ImageEffects), Strings.MainMenuBuilder_ImageEffects, AppIcons.MagicWand, () => TaskHelpers.OpenImageEffects()),
+                Tool(nameof(Strings.MainMenuBuilder_ImageResizer), Strings.MainMenuBuilder_ImageResizer, AppIcons.Resize, () => TaskHelpers.OpenImageResizer()),
+                Tool(nameof(Strings.MainMenuBuilder_ImageSplitter), Strings.MainMenuBuilder_ImageSplitter, AppIcons.Split, () => TaskHelpers.OpenImageSplitter()),
+                Tool(nameof(Strings.MainMenuBuilder_ImageThumbnailer), Strings.MainMenuBuilder_ImageThumbnailer, AppIcons.ImageThumbnailer, () => TaskHelpers.OpenImageThumbnailer()),
+                Tool(nameof(Strings.MainMenuBuilder_PhotoEditor), Strings.MainMenuBuilder_PhotoEditor, AppIcons.Layers, () => TaskHelpers.OpenPhotoEditor(),
+                    badgeText: Strings.MainMenuBuilder_NewBadge),
+                Tool(nameof(Strings.MainMenuBuilder_PixelEditor), Strings.MainMenuBuilder_PixelEditor, AppIcons.PixelEditor, () => TaskHelpers.OpenPixelEditor(),
+                    badgeText: Strings.MainMenuBuilder_NewBadge),
+                Tool(nameof(Strings.MainMenuBuilder_ImageBrowser), Strings.MainMenuBuilder_ImageBrowser, AppIcons.Eye, () => TaskHelpers.OpenImageBrowser()),
+                Tool(nameof(Strings.MainMenuBuilder_ImageViewer), Strings.MainMenuBuilder_ImageViewer, AppIcons.Eye, () => TaskHelpers.OpenImageViewer()),
+                Tool(nameof(Strings.MainMenuBuilder_ImageWatermark), Strings.MainMenuBuilder_ImageWatermark, AppIcons.Stamp, () => TaskHelpers.OpenImageWatermark())
+            ], "tools.images"),
+            new(Strings.MainMenuBuilder_ToolCategoryVideo,
+            [
+                Tool(nameof(Strings.MainMenuBuilder_AnimatedGifMaker), Strings.MainMenuBuilder_AnimatedGifMaker, AppIcons.AnimatedGifMaker, () => TaskHelpers.OpenAnimatedGifMaker()),
+                Tool(nameof(Strings.MainMenuBuilder_AnimatedGifTrimmer), Strings.MainMenuBuilder_AnimatedGifTrimmer, AppIcons.ScissorsFrame, () => TaskHelpers.OpenAnimatedGifTrimmer()),
+                Tool(nameof(Strings.MainMenuBuilder_VideoConverter), Strings.MainMenuBuilder_VideoConverter, AppIcons.VideoConverter, () => TaskHelpers.OpenVideoConverter()),
+                Tool(nameof(Strings.MainMenuBuilder_VideoPlayer), Strings.MainMenuBuilder_VideoPlayer, AppIcons.CirclePlay, () => TaskHelpers.OpenVideoPlayer()),
+                Tool(nameof(Strings.MainMenuBuilder_VideoThumbnailer), Strings.MainMenuBuilder_VideoThumbnailer, AppIcons.Clapperboard, () => TaskHelpers.OpenVideoThumbnailer()),
+                Tool(nameof(Strings.MainMenuBuilder_VideoTrimmer), Strings.MainMenuBuilder_VideoTrimmer, AppIcons.Scissors, () => TaskHelpers.OpenVideoTrimmer())
+            ], "tools.video"),
+            new(Strings.MainMenuBuilder_ToolCategoryData,
+            [
+                Tool(nameof(Strings.MainMenuBuilder_AnalyzeImage), Strings.MainMenuBuilder_AnalyzeImage, AppIcons.Robot, () => TaskHelpers.AnalyzeImage()),
+                Tool(nameof(Strings.MainMenuBuilder_CopyTimestamp), Strings.MainMenuBuilder_CopyTimestamp, AppIcons.Clock, () => TaskHelpers.CopyTimestampToClipboard()),
+                Tool(nameof(Strings.MainMenuBuilder_CopyUUID), Strings.MainMenuBuilder_CopyUUID, AppIcons.Key, () => TaskHelpers.CopyUUIDToClipboard()),
+                Tool(nameof(Strings.MainMenuBuilder_HashChecker), Strings.MainMenuBuilder_HashChecker, AppIcons.Hash, () => TaskHelpers.OpenHashCheck()),
+                Tool(nameof(Strings.MainMenuBuilder_IndexFolder), Strings.MainMenuBuilder_IndexFolder, AppIcons.FolderTree, () => TaskHelpers.OpenDirectoryIndexer()),
+                Tool(nameof(Strings.MainMenuBuilder_DuplicateFinder), Strings.MainMenuBuilder_DuplicateFinder, AppIcons.SearchCheck, () => TaskHelpers.OpenDuplicateFinder()),
+                Tool(nameof(Strings.MainMenuBuilder_Metadata), Strings.MainMenuBuilder_Metadata, AppIcons.Tag, () => TaskHelpers.OpenMetadataWindow()),
+                Tool(nameof(Strings.MainMenuBuilder_OCR), Strings.MainMenuBuilder_OCR, AppIcons.TextRecognition, async () => await TaskHelpers.OCRImage(autoHideMainWindow: !_trayMenu)),
+                Tool(nameof(Strings.MainMenuBuilder_QRCode), Strings.MainMenuBuilder_QRCode, AppIcons.QrCode, () => TaskHelpers.OpenQRCode()),
+                Tool(nameof(Strings.MainMenuBuilder_RemoteStorageBrowser), Strings.MainMenuBuilder_RemoteStorageBrowser, AppIcons.RemoteStorageBrowser, () => TaskHelpers.OpenRemoteStorageBrowser())
+            ], "tools.data"),
+            new(Strings.MainMenuBuilder_ToolCategorySystem,
+            [
+                Tool(nameof(Strings.MainMenuBuilder_BorderlessWindow), Strings.MainMenuBuilder_BorderlessWindow, AppIcons.BorderlessWindow, () => TaskHelpers.OpenBorderlessWindow()),
+                Tool(nameof(Strings.MainMenuBuilder_ClipboardViewer), Strings.MainMenuBuilder_ClipboardViewer, AppIcons.ClipboardViewer, () => TaskHelpers.OpenClipboardViewer()),
+                Tool(nameof(Strings.MainMenuBuilder_InspectWindow), Strings.MainMenuBuilder_InspectWindow, AppIcons.InspectWindow, () => TaskHelpers.OpenInspectWindow()),
+                Tool(nameof(Strings.MainMenuBuilder_MonitorTest), Strings.MainMenuBuilder_MonitorTest, AppIcons.MonitorTest, () => TaskHelpers.OpenMonitorTest()),
+                Tool(nameof(Strings.MainMenuBuilder_NetworkMonitor), Strings.MainMenuBuilder_NetworkMonitor, AppIcons.Activity, () => TaskHelpers.OpenNetworkMonitor())
+            ], "tools.system")
+        };
+
+        IReadOnlyList<MainMenuEntry> favoriteTools = BuildFavoriteToolEntries(categories);
+        if (favoriteTools.Count > 0)
+        {
+            categories.Insert(0, new(Strings.MainMenuBuilder_ToolCategoryFavorites, favoriteTools, "tools.favorites"));
+        }
+
+        return ApplyToolOrder(categories);
+    }
+
+    private static IReadOnlyList<MainMenuEntry> BuildFavoriteToolEntries(IReadOnlyList<MainMenuCategory> categories)
+    {
+        List<string> favoriteTools = ApplicationState.Settings.FavoriteTools ??= new List<string>();
+        if (favoriteTools.Count == 0)
+        {
+            return [];
+        }
+
+        return categories
+            .SelectMany(category => category.Entries)
+            .Where(entry => !string.IsNullOrEmpty(entry.Id) &&
+                favoriteTools.Any(favoriteId => string.Equals(favoriteId, entry.Id, StringComparison.Ordinal)))
+            .ToArray();
+    }
+
+    private static List<MainMenuCategory> ApplyToolOrder(List<MainMenuCategory> categories)
+    {
+        Dictionary<string, List<string>> toolOrders = ApplicationState.Settings.ToolOrders ??= new Dictionary<string, List<string>>();
+        if (toolOrders.Count == 0)
+        {
+            return categories;
+        }
+
+        for (int i = 0; i < categories.Count; i++)
+        {
+            MainMenuCategory category = categories[i];
+            if (category.Key is not { } key || !toolOrders.TryGetValue(key, out List<string>? savedOrder) || savedOrder.Count == 0)
+            {
+                continue;
+            }
+
+            List<MainMenuEntry> ordered = category.Entries
+                .OrderBy(entry => GetToolOrderRank(savedOrder, entry.Id))
+                .ToList();
+            categories[i] = MainMenuCategory.WithEntryOrder(category.Header, ordered, key);
+        }
+
+        return categories;
+    }
+
+    private static int GetToolOrderRank(List<string> savedOrder, string? id)
+    {
+        if (string.IsNullOrEmpty(id))
+        {
+            return int.MaxValue;
+        }
+
+        for (int i = 0; i < savedOrder.Count; i++)
+        {
+            if (string.Equals(savedOrder[i], id, StringComparison.Ordinal))
+            {
+                return i;
+            }
+        }
+
+        return int.MaxValue;
+    }
 
     private IReadOnlyList<MainMenuEntry> BuildWorkflowsMenu()
     {

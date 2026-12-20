@@ -1727,6 +1727,9 @@ Gelieve een andere sneltoets te selecteren of sluit het conflicterende programma
   <data name="MainMenuBuilder_ActionsToolbar" xml:space="preserve">
     <value>Actiewerkbalk</value>
   </data>
+  <data name="MainMenuBuilder_AddToFavorites" xml:space="preserve">
+    <value>Toevoegen aan favorieten</value>
+  </data>
   <data name="MainMenuBuilder_AddWorkflowsFromHotkeySettings" xml:space="preserve">
     <value>Werkstromen toevoegen vanuit de sneltoetsinstellingen...</value>
   </data>
@@ -1940,6 +1943,9 @@ Gelieve een andere sneltoets te selecteren of sluit het conflicterende programma
   <data name="MainMenuBuilder_RemoteStorageBrowser" xml:space="preserve">
     <value>Browser voor externe opslag...</value>
   </data>
+  <data name="MainMenuBuilder_RemoveFromFavorites" xml:space="preserve">
+    <value>Verwijderen uit favorieten</value>
+  </data>
   <data name="MainMenuBuilder_RestartAsAdministrator" xml:space="preserve">
     <value>Opnieuw starten als beheerder</value>
   </data>
@@ -1999,6 +2005,9 @@ Gelieve een andere sneltoets te selecteren of sluit het conflicterende programma
   </data>
   <data name="MainMenuBuilder_ToolCategoryData" xml:space="preserve">
     <value>Gegevens en tekst</value>
+  </data>
+  <data name="MainMenuBuilder_ToolCategoryFavorites" xml:space="preserve">
+    <value>Favorieten</value>
   </data>
   <data name="MainMenuBuilder_ToolCategoryImages" xml:space="preserve">
     <value>Afbeeldingen</value>

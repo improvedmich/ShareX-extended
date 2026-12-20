@@ -753,7 +753,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
         if (section.CreateCategories != null)
         {
-            Flyout flyout = BuildGridMenu(section.CreateCategories());
+            Flyout flyout = BuildGridMenu(section.CreateCategories);
             TryOpenGridMenu(flyout, button);
         }
         else if (section.CreateChildren != null)
@@ -763,20 +763,19 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         }
     }
 
-    private Flyout BuildGridMenu(IEnumerable<MainMenuCategory> categories)
+    private Flyout BuildGridMenu(Func<IReadOnlyList<MainMenuCategory>> createCategories)
     {
         Flyout flyout = new()
         {
             Placement = PlacementMode.RightEdgeAlignedTop
         };
         flyout.FlyoutPresenterClasses.Add("tool-grid-flyout");
-        flyout.Content = BuildGridMenuContent(categories, entry => ExecuteGridMenuEntry(flyout, entry));
+        flyout.Content = BuildGridMenuContent(createCategories, entry => ExecuteGridMenuEntry(flyout, entry));
         return flyout;
     }
 
-    private static Control BuildGridMenuContent(IEnumerable<MainMenuCategory> categories, Action<MainMenuEntry> execute)
+    private static Control BuildGridMenuContent(Func<IReadOnlyList<MainMenuCategory>> createCategories, Action<MainMenuEntry> execute)
     {
-        IReadOnlyList<MainMenuCategory> categoryList = categories.ToArray();
         Grid root = new()
         {
             HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Left
@@ -803,7 +802,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         void RebuildContent()
         {
             editButton.Content = CreateGridMenuEditButtonContent(isEditing);
-            PopulateGridMenuCategories(content, categoryList, isEditing, execute);
+            PopulateGridMenuCategories(content, createCategories(), isEditing, execute, RebuildContent);
         }
 
         editButton.Click += (_, _) =>
@@ -817,7 +816,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     }
 
     internal static void PopulateGridMenuCategories(StackPanel content, IReadOnlyList<MainMenuCategory> categories,
-        bool isEditing, Action<MainMenuEntry> execute)
+        bool isEditing, Action<MainMenuEntry> execute, Action? onToolSettingsChanged = null)
     {
         content.Children.Clear();
 
@@ -883,7 +882,28 @@ public partial class MainWindow : Window, INotifyPropertyChanged
                         visibilitySwitch.IsChecked = showTool;
                         SetToolVisibility(entry, showTool);
                     };
-                    itemGrid.Children.Add(visibilityButton);
+
+                    if (!string.IsNullOrEmpty(entry.Id))
+                    {
+                        ToggleButton favoriteButton = CreateGridMenuFavoriteButton(entry, onToolSettingsChanged);
+                        StackPanel row = new()
+                        {
+                            Orientation = Avalonia.Layout.Orientation.Horizontal,
+                            Spacing = 2,
+                            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch
+                        };
+                        row.Children.Add(favoriteButton);
+                        row.Children.Add(visibilityButton);
+                        if (category.Key != null)
+                        {
+                            AttachToolTileDrag(itemGrid, row, entry, entries, category.Key, onToolSettingsChanged);
+                        }
+                        itemGrid.Children.Add(row);
+                    }
+                    else
+                    {
+                        itemGrid.Children.Add(visibilityButton);
+                    }
                 }
                 else
                 {
@@ -901,6 +921,31 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             content.Children.Add(itemGrid);
             hasCategory = true;
         }
+    }
+
+    private static ToggleButton CreateGridMenuFavoriteButton(MainMenuEntry entry, Action? onToolSettingsChanged)
+    {
+        bool isFavorite = IsToolFavorite(entry);
+        IconPresenter starIcon = CreateAccentMenuIcon(AppIcons.Star, 14);
+        starIcon.Opacity = isFavorite ? 1 : 0.4;
+
+        ToggleButton favoriteButton = new()
+        {
+            Classes = { "tool-grid-button", "tool-grid-favorite-button" },
+            Content = starIcon,
+            IsChecked = isFavorite,
+            VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center
+        };
+        ToolTip.SetTip(favoriteButton, isFavorite ? Strings.MainMenuBuilder_RemoveFromFavorites : Strings.MainMenuBuilder_AddToFavorites);
+        favoriteButton.Click += (_, _) =>
+        {
+            bool addFavorite = favoriteButton.IsChecked == true;
+            SetToolFavorite(entry, addFavorite);
+            starIcon.Opacity = addFavorite ? 1 : 0.4;
+            ToolTip.SetTip(favoriteButton, addFavorite ? Strings.MainMenuBuilder_RemoveFromFavorites : Strings.MainMenuBuilder_AddToFavorites);
+            onToolSettingsChanged?.Invoke();
+        };
+        return favoriteButton;
     }
 
     private static Control CreateGridMenuEditButtonContent(bool isEditing)
@@ -943,6 +988,46 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         return !hiddenTools.Any(x => string.Equals(x, entry.Id, StringComparison.Ordinal));
     }
 
+    private static bool IsToolFavorite(MainMenuEntry entry)
+    {
+        if (string.IsNullOrEmpty(entry.Id))
+        {
+            return false;
+        }
+
+        List<string> favoriteTools = ApplicationState.Settings.FavoriteTools ??= new List<string>();
+        return favoriteTools.Any(x => string.Equals(x, entry.Id, StringComparison.Ordinal));
+    }
+
+    private static void SetToolFavorite(MainMenuEntry entry, bool isFavorite)
+    {
+        if (string.IsNullOrEmpty(entry.Id))
+        {
+            return;
+        }
+
+        List<string> favoriteTools = ApplicationState.Settings.FavoriteTools ??= new List<string>();
+        bool changed;
+
+        if (isFavorite)
+        {
+            changed = !favoriteTools.Any(x => string.Equals(x, entry.Id, StringComparison.Ordinal));
+            if (changed)
+            {
+                favoriteTools.Add(entry.Id);
+            }
+        }
+        else
+        {
+            changed = favoriteTools.RemoveAll(x => string.Equals(x, entry.Id, StringComparison.Ordinal)) > 0;
+        }
+
+        if (changed)
+        {
+            SettingManager.SaveApplicationConfigAsync();
+        }
+    }
+
     private static void SetToolVisibility(MainMenuEntry entry, bool isVisible)
     {
         if (string.IsNullOrEmpty(entry.Id))
@@ -971,6 +1056,166 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         {
             SettingManager.SaveApplicationConfigAsync();
         }
+    }
+
+    private const double ToolTileDragThreshold = 8;
+
+    private static void AttachToolTileDrag(UniformGrid itemGrid, StackPanel row, MainMenuEntry entry,
+        IReadOnlyList<MainMenuEntry> toolEntries, string categoryKey, Action? onToolSettingsChanged)
+    {
+        row.Tag = entry;
+
+        IPointer? pressedPointer = null;
+        Point pressPoint = default;
+        bool isDragging = false;
+        Control? dragOverControl = null;
+
+        void ClearDragOver()
+        {
+            dragOverControl?.Classes.Remove("tool-grid-drag-over");
+            dragOverControl = null;
+        }
+
+        void SetDragOver(Control? target)
+        {
+            if (target == dragOverControl)
+            {
+                return;
+            }
+
+            ClearDragOver();
+
+            if (target != null)
+            {
+                target.Classes.Add("tool-grid-drag-over");
+                dragOverControl = target;
+            }
+        }
+
+        void ResetDrag()
+        {
+            pressedPointer = null;
+            isDragging = false;
+            row.Opacity = 1;
+            ClearDragOver();
+        }
+
+        row.AddHandler(PointerPressedEvent, (_, e) =>
+        {
+            if (pressedPointer != null || isDragging || !e.GetCurrentPoint(row).Properties.IsLeftButtonPressed)
+            {
+                return;
+            }
+
+            pressedPointer = e.Pointer;
+            pressPoint = e.GetPosition(row);
+        }, RoutingStrategies.Tunnel);
+
+        row.AddHandler(PointerMovedEvent, (_, e) =>
+        {
+            if (pressedPointer == null || e.Pointer != pressedPointer)
+            {
+                return;
+            }
+
+            if (!isDragging)
+            {
+                if (!e.GetCurrentPoint(row).Properties.IsLeftButtonPressed)
+                {
+                    pressedPointer = null;
+                    return;
+                }
+
+                Vector offset = e.GetPosition(row) - pressPoint;
+                if (Math.Abs(offset.X) + Math.Abs(offset.Y) < ToolTileDragThreshold)
+                {
+                    return;
+                }
+
+                isDragging = true;
+                row.Opacity = 0.4;
+                pressedPointer.Capture(row);
+            }
+
+            SetDragOver(FindDragTargetControl(itemGrid, row, e.GetPosition(itemGrid)));
+            e.Handled = true;
+        }, RoutingStrategies.Tunnel);
+
+        row.AddHandler(PointerReleasedEvent, (_, e) =>
+        {
+            if (!isDragging || e.Pointer != pressedPointer)
+            {
+                pressedPointer = null;
+                return;
+            }
+
+            IPointer pointer = e.Pointer;
+            Point position = e.GetPosition(itemGrid);
+            Control? target = FindDragTargetControl(itemGrid, row, position);
+            string? targetId = target?.Tag is MainMenuEntry targetEntry ? targetEntry.Id : null;
+            bool droppedInGrid = new Rect(0, 0, itemGrid.Bounds.Width, itemGrid.Bounds.Height).Contains(position);
+
+            ResetDrag();
+
+            if (pointer.Captured == row)
+            {
+                pointer.Capture(null);
+            }
+
+            if (!droppedInGrid || string.IsNullOrEmpty(entry.Id))
+            {
+                return;
+            }
+
+            List<string> displayIds = toolEntries
+                .Where(x => !string.IsNullOrEmpty(x.Id))
+                .Select(x => x.Id!)
+                .ToList();
+
+            int targetIndex = targetId == null ? displayIds.Count : displayIds.IndexOf(targetId);
+            if (targetId != null && targetIndex < 0)
+            {
+                return;
+            }
+
+            if (ReorderTool(categoryKey, displayIds, entry.Id, targetIndex))
+            {
+                onToolSettingsChanged?.Invoke();
+            }
+        }, RoutingStrategies.Tunnel);
+
+        row.PointerCaptureLost += (_, _) => ResetDrag();
+    }
+
+    private static Control? FindDragTargetControl(UniformGrid itemGrid, Control draggedRow, Point position)
+    {
+        foreach (Control child in itemGrid.Children)
+        {
+            if (child != draggedRow && child.Tag is MainMenuEntry && child.Bounds.Contains(position))
+            {
+                return child;
+            }
+        }
+
+        return null;
+    }
+
+    private static bool ReorderTool(string categoryKey, List<string> displayIds, string draggedId, int targetIndex)
+    {
+        Dictionary<string, List<string>> toolOrders = ApplicationState.Settings.ToolOrders ??= new Dictionary<string, List<string>>();
+
+        List<string> newOrder = new(displayIds);
+        newOrder.Remove(draggedId);
+        newOrder.Insert(Math.Clamp(targetIndex, 0, newOrder.Count), draggedId);
+
+        if (newOrder.SequenceEqual(displayIds, StringComparer.Ordinal))
+        {
+            return false;
+        }
+
+        toolOrders[categoryKey] = newOrder;
+        SettingManager.SaveApplicationConfigAsync();
+        return true;
     }
 
     private static Control CreateGridMenuItemContent(MainMenuEntry entry)
@@ -1318,7 +1563,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
             MenuItem gridHost = new()
             {
-                Header = BuildGridMenuContent(createCategories(), entry => ExecuteGridMenuEntry(menu, entry)),
+                Header = BuildGridMenuContent(createCategories, entry => ExecuteGridMenuEntry(menu, entry)),
                 Focusable = false,
                 StaysOpenOnClick = true
             };

@@ -1727,6 +1727,9 @@ Please select a different hotkey or quit the conflicting application and reبا�
   <data name="MainMenuBuilder_ActionsToolbar" xml:space="preserve">
     <value>نوار ابزار عملیات</value>
   </data>
+  <data name="MainMenuBuilder_AddToFavorites" xml:space="preserve">
+    <value>افزودن به موارد دلخواه</value>
+  </data>
   <data name="MainMenuBuilder_AddWorkflowsFromHotkeySettings" xml:space="preserve">
     <value>افزودن گردش‌کارها از تنظیمات کلید میانبر...</value>
   </data>
@@ -1940,6 +1943,9 @@ Please select a different hotkey or quit the conflicting application and reبا�
   <data name="MainMenuBuilder_RemoteStorageBrowser" xml:space="preserve">
     <value>مرورگر ذخیره سازی از راه دور...</value>
   </data>
+  <data name="MainMenuBuilder_RemoveFromFavorites" xml:space="preserve">
+    <value>حذف از موارد دلخواه</value>
+  </data>
   <data name="MainMenuBuilder_RestartAsAdministrator" xml:space="preserve">
     <value>راه‌اندازی مجدد به‌عنوان مدیر</value>
   </data>
@@ -1999,6 +2005,9 @@ Please select a different hotkey or quit the conflicting application and reبا�
   </data>
   <data name="MainMenuBuilder_ToolCategoryData" xml:space="preserve">
     <value>داده و متن</value>
+  </data>
+  <data name="MainMenuBuilder_ToolCategoryFavorites" xml:space="preserve">
+    <value>موارد دلخواه</value>
   </data>
   <data name="MainMenuBuilder_ToolCategoryImages" xml:space="preserve">
     <value>تصاویر</value>

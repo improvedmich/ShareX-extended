@@ -1727,6 +1727,9 @@
   <data name="MainMenuBuilder_ActionsToolbar" xml:space="preserve">
     <value>操作工具栏</value>
   </data>
+  <data name="MainMenuBuilder_AddToFavorites" xml:space="preserve">
+    <value>添加到收藏夹</value>
+  </data>
   <data name="MainMenuBuilder_AddWorkflowsFromHotkeySettings" xml:space="preserve">
     <value>从热键设置添加工作流...</value>
   </data>
@@ -1940,6 +1943,9 @@
   <data name="MainMenuBuilder_RemoteStorageBrowser" xml:space="preserve">
     <value>远程存储浏览器...</value>
   </data>
+  <data name="MainMenuBuilder_RemoveFromFavorites" xml:space="preserve">
+    <value>从收藏夹中移除</value>
+  </data>
   <data name="MainMenuBuilder_RestartAsAdministrator" xml:space="preserve">
     <value>以管理员身份重启</value>
   </data>
@@ -1999,6 +2005,9 @@
   </data>
   <data name="MainMenuBuilder_ToolCategoryData" xml:space="preserve">
     <value>数据和文本</value>
+  </data>
+  <data name="MainMenuBuilder_ToolCategoryFavorites" xml:space="preserve">
+    <value>收藏夹</value>
   </data>
   <data name="MainMenuBuilder_ToolCategoryImages" xml:space="preserve">
     <value>图像</value>

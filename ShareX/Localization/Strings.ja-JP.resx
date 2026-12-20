@@ -1727,6 +1727,9 @@
   <data name="MainMenuBuilder_ActionsToolbar" xml:space="preserve">
     <value>アクション ツールバー</value>
   </data>
+  <data name="MainMenuBuilder_AddToFavorites" xml:space="preserve">
+    <value>お気に入りに追加</value>
+  </data>
   <data name="MainMenuBuilder_AddWorkflowsFromHotkeySettings" xml:space="preserve">
     <value>ホットキー設定からワークフローを追加...</value>
   </data>
@@ -1940,6 +1943,9 @@
   <data name="MainMenuBuilder_RemoteStorageBrowser" xml:space="preserve">
     <value>リモート ストレージ ブラウザ...</value>
   </data>
+  <data name="MainMenuBuilder_RemoveFromFavorites" xml:space="preserve">
+    <value>お気に入りから削除</value>
+  </data>
   <data name="MainMenuBuilder_RestartAsAdministrator" xml:space="preserve">
     <value>管理者として再起動</value>
   </data>
@@ -1999,6 +2005,9 @@
   </data>
   <data name="MainMenuBuilder_ToolCategoryData" xml:space="preserve">
     <value>データとテキスト</value>
+  </data>
+  <data name="MainMenuBuilder_ToolCategoryFavorites" xml:space="preserve">
+    <value>お気に入り</value>
   </data>
   <data name="MainMenuBuilder_ToolCategoryImages" xml:space="preserve">
     <value>画像</value>

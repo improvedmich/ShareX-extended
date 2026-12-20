@@ -1727,6 +1727,9 @@
   <data name="MainMenuBuilder_ActionsToolbar" xml:space="preserve">
     <value>작업 도구 모음</value>
   </data>
+  <data name="MainMenuBuilder_AddToFavorites" xml:space="preserve">
+    <value>즐겨 찾기에 추가</value>
+  </data>
   <data name="MainMenuBuilder_AddWorkflowsFromHotkeySettings" xml:space="preserve">
     <value>단축키 설정에서 워크플로 추가...</value>
   </data>
@@ -1940,6 +1943,9 @@
   <data name="MainMenuBuilder_RemoteStorageBrowser" xml:space="preserve">
     <value>원격 저장소 브라우저...</value>
   </data>
+  <data name="MainMenuBuilder_RemoveFromFavorites" xml:space="preserve">
+    <value>즐겨 찾기에서 제거</value>
+  </data>
   <data name="MainMenuBuilder_RestartAsAdministrator" xml:space="preserve">
     <value>관리자 권한으로 다시 시작</value>
   </data>
@@ -1999,6 +2005,9 @@
   </data>
   <data name="MainMenuBuilder_ToolCategoryData" xml:space="preserve">
     <value>데이터 및 텍스트</value>
+  </data>
+  <data name="MainMenuBuilder_ToolCategoryFavorites" xml:space="preserve">
+    <value>즐겨찾기</value>
   </data>
   <data name="MainMenuBuilder_ToolCategoryImages" xml:space="preserve">
     <value>이미지</value>

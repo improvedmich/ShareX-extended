@@ -1727,6 +1727,9 @@
   <data name="MainMenuBuilder_ActionsToolbar" xml:space="preserve">
     <value>شريط أدوات الإجراءات</value>
   </data>
+  <data name="MainMenuBuilder_AddToFavorites" xml:space="preserve">
+    <value>أضف إلى المفضلة</value>
+  </data>
   <data name="MainMenuBuilder_AddWorkflowsFromHotkeySettings" xml:space="preserve">
     <value>إضافة مهام سير عمل من إعدادات الاختصارات...</value>
   </data>
@@ -1940,6 +1943,9 @@
   <data name="MainMenuBuilder_RemoteStorageBrowser" xml:space="preserve">
     <value>متصفح التخزين البعيد...</value>
   </data>
+  <data name="MainMenuBuilder_RemoveFromFavorites" xml:space="preserve">
+    <value>إزالة من المفضلة</value>
+  </data>
   <data name="MainMenuBuilder_RestartAsAdministrator" xml:space="preserve">
     <value>إعادة التشغيل كمسؤول</value>
   </data>
@@ -1999,6 +2005,9 @@
   </data>
   <data name="MainMenuBuilder_ToolCategoryData" xml:space="preserve">
     <value>البيانات والنصوص</value>
+  </data>
+  <data name="MainMenuBuilder_ToolCategoryFavorites" xml:space="preserve">
+    <value>المفضلة</value>
   </data>
   <data name="MainMenuBuilder_ToolCategoryImages" xml:space="preserve">
     <value>الصور</value>
