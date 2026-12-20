@@ -3,9 +3,11 @@
     "configurations": [
         {
             "name": "C#: ShareX",
-            "type": "dotnet",
+            "type": "coreclr",
             "request": "launch",
-            "projectPath": "${workspaceFolder}/ShareX/ShareX.csproj"
+            "preLaunchTask": "build ShareX (Debug)",
+            "program": "${workspaceFolder}/ShareX/bin/Debug/ShareX.exe",
+            "cwd": "${workspaceFolder}/ShareX"
         },
         {
             "name": "C#: ShareX.ImageEditor.App",
