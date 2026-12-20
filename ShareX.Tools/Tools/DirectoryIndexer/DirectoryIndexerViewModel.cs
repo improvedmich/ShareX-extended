@@ -32,6 +32,7 @@ public sealed record IndexerOutputChoice(string Name, IndexerOutput Value, strin
 
 public sealed partial class DirectoryIndexerViewModel : ViewModelBase
 {
+    private const int MaxPreviewLines = 10_000;
     private readonly IndexerSettings _settings;
 
     public IReadOnlyList<IndexerOutputChoice> OutputChoices { get; } =
@@ -53,6 +54,7 @@ public sealed partial class DirectoryIndexerViewModel : ViewModelBase
     [NotifyPropertyChangedFor(nameof(IsJson))]
     [NotifyPropertyChangedFor(nameof(CanPreview))]
     [NotifyPropertyChangedFor(nameof(ShowsHtmlPreviewNotice))]
+    [NotifyPropertyChangedFor(nameof(PreviewText))]
     private IndexerOutputChoice _selectedOutput;
 
     [ObservableProperty] private bool _skipHiddenFolders;
@@ -79,6 +81,7 @@ public sealed partial class DirectoryIndexerViewModel : ViewModelBase
     [NotifyPropertyChangedFor(nameof(HasSource))]
     [NotifyPropertyChangedFor(nameof(CanPreview))]
     [NotifyPropertyChangedFor(nameof(ShowsHtmlPreviewNotice))]
+    [NotifyPropertyChangedFor(nameof(PreviewText))]
     private string _source = string.Empty;
 
     [ObservableProperty]
@@ -101,6 +104,7 @@ public sealed partial class DirectoryIndexerViewModel : ViewModelBase
     public bool IsJson => SelectedOutput.Value == IndexerOutput.Json;
     public bool CanPreview => HasSource && !IsHtml;
     public bool ShowsHtmlPreviewNotice => HasSource && IsHtml;
+    public string PreviewText => IsHtml ? string.Empty : LimitPreviewLines(Source);
     public bool CanLimitDisplayPath => IsHtml && DisplayPath;
 
     public DirectoryIndexerViewModel(IndexerSettings settings)
@@ -261,5 +265,29 @@ public sealed partial class DirectoryIndexerViewModel : ViewModelBase
         _settings.CustomCSSFilePath = CustomCSSFilePath;
         _settings.UseAttribute = UseAttribute;
         _settings.CreateParseableJson = CreateParseableJson;
+    }
+
+    private static string LimitPreviewLines(string source)
+    {
+        int offset = 0;
+
+        for (int line = 1; line < MaxPreviewLines; line++)
+        {
+            int lineBreak = source.AsSpan(offset).IndexOfAny('\r', '\n');
+            if (lineBreak < 0)
+            {
+                return source;
+            }
+
+            int end = offset + lineBreak;
+            offset = end + 1;
+            if (source[end] == '\r' && offset < source.Length && source[offset] == '\n')
+            {
+                offset++;
+            }
+        }
+
+        int lastLineBreak = source.AsSpan(offset).IndexOfAny('\r', '\n');
+        return lastLineBreak < 0 ? source : source[..(offset + lastLineBreak)];
     }
 }

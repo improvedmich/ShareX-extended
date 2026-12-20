@@ -159,7 +159,7 @@
                             </Grid>
                             <ProgressBar Grid.Row="1" Height="4" IsIndeterminate="True" IsVisible="{Binding IsBusy}"/>
                             <Grid Grid.Row="2" Margin="12,0,12,12">
-                                <TextBox Text="{Binding Source}"
+                                <TextBox Text="{Binding PreviewText, Mode=OneWay}"
                                          IsVisible="{Binding CanPreview}"
                                          IsReadOnly="True"
                                          AcceptsReturn="True"
