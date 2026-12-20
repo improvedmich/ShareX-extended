@@ -1306,7 +1306,11 @@
         <Setter Property="BorderThickness" Value="0"/>
     </Style>
 
-    <Style Selector="StackPanel.tool-grid-drag-over">
+    <Style Selector="StackPanel.tool-grid-edit-tile">
+        <Setter Property="Background" Value="Transparent"/>
+    </Style>
+
+    <Style Selector="StackPanel.tool-grid-edit-tile.tool-grid-drag-over">
         <Setter Property="Background" Value="{DynamicResource ShareX.Brush.Control.Background.Hover}"/>
     </Style>
 

@@ -209,6 +209,6 @@ internal sealed class MainMenuCategory
             : entries.ToArray();
     }
 
-    internal static MainMenuCategory WithEntryOrder(string header, IReadOnlyList<MainMenuEntry> entries, string key) =>
+    internal static MainMenuCategory WithEntryOrder(string header, IReadOnlyList<MainMenuEntry> entries, string? key) =>
         new(header, entries, key, sortByHeader: false);
 }

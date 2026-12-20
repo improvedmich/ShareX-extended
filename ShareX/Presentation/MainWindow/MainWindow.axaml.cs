@@ -820,12 +820,11 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     {
         content.Children.Clear();
 
+        Dictionary<string, List<(ToggleButton Button, ToggleSwitch Switch)>> visibilityControls = new(StringComparer.Ordinal);
         bool hasCategory = false;
         foreach (MainMenuCategory category in categories)
         {
-            IReadOnlyList<MainMenuEntry> entries = category.Entries
-                .Where(x => x.IsVisible && !x.IsSeparator && (isEditing || IsToolVisible(x)))
-                .ToArray();
+            IReadOnlyList<MainMenuEntry> entries = GetGridMenuEntries(category, isEditing).ToArray();
             if (entries.Count == 0)
             {
                 continue;
@@ -876,18 +875,30 @@ public partial class MainWindow : Window, INotifyPropertyChanged
                         Content = CreateGridMenuVisibilityContent(entry, visibilitySwitch),
                         IsChecked = isVisible
                     };
-                    visibilityButton.Click += (_, _) =>
-                    {
-                        bool showTool = visibilityButton.IsChecked == true;
-                        visibilitySwitch.IsChecked = showTool;
-                        SetToolVisibility(entry, showTool);
-                    };
 
-                    if (!string.IsNullOrEmpty(entry.Id))
+                    if (entry.Id is { Length: > 0 } toolId)
                     {
+                        if (!visibilityControls.TryGetValue(toolId, out var controls))
+                        {
+                            visibilityControls.Add(toolId, controls = []);
+                        }
+
+                        controls.Add((visibilityButton, visibilitySwitch));
+                        visibilityButton.Click += (_, _) =>
+                        {
+                            bool showTool = visibilityButton.IsChecked == true;
+                            SetToolVisibility(entry, showTool);
+                            foreach (var (button, toggle) in controls)
+                            {
+                                button.IsChecked = showTool;
+                                toggle.IsChecked = showTool;
+                            }
+                        };
+
                         ToggleButton favoriteButton = CreateGridMenuFavoriteButton(entry, onToolSettingsChanged);
                         StackPanel row = new()
                         {
+                            Classes = { "tool-grid-edit-tile" },
                             Orientation = Avalonia.Layout.Orientation.Horizontal,
                             Spacing = 2,
                             HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch
@@ -902,6 +913,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
                     }
                     else
                     {
+                        visibilityButton.Click += (_, _) => visibilitySwitch.IsChecked = visibilityButton.IsChecked;
                         itemGrid.Children.Add(visibilityButton);
                     }
                 }
@@ -922,6 +934,9 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             hasCategory = true;
         }
     }
+
+    internal static IEnumerable<MainMenuEntry> GetGridMenuEntries(MainMenuCategory category, bool isEditing = false) =>
+        category.Entries.Where(entry => entry.IsVisible && !entry.IsSeparator && (isEditing || IsToolVisible(entry)));
 
     private static ToggleButton CreateGridMenuFavoriteButton(MainMenuEntry entry, Action? onToolSettingsChanged)
     {
@@ -1137,7 +1152,8 @@ public partial class MainWindow : Window, INotifyPropertyChanged
                 pressedPointer.Capture(row);
             }
 
-            SetDragOver(FindDragTargetControl(itemGrid, row, e.GetPosition(itemGrid)));
+            bool inGrid = TryGetToolDropTarget(itemGrid, e.GetPosition(itemGrid), out Control? target);
+            SetDragOver(inGrid && target != row ? target : null);
             e.Handled = true;
         }, RoutingStrategies.Tunnel);
 
@@ -1150,10 +1166,9 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             }
 
             IPointer pointer = e.Pointer;
-            Point position = e.GetPosition(itemGrid);
-            Control? target = FindDragTargetControl(itemGrid, row, position);
+            bool droppedInGrid = TryGetToolDropTarget(itemGrid, e.GetPosition(itemGrid), out Control? target);
             string? targetId = target?.Tag is MainMenuEntry targetEntry ? targetEntry.Id : null;
-            bool droppedInGrid = new Rect(0, 0, itemGrid.Bounds.Width, itemGrid.Bounds.Height).Contains(position);
+            e.Handled = true;
 
             ResetDrag();
 
@@ -1162,7 +1177,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
                 pointer.Capture(null);
             }
 
-            if (!droppedInGrid || string.IsNullOrEmpty(entry.Id))
+            if (!droppedInGrid || target == row || string.IsNullOrEmpty(entry.Id))
             {
                 return;
             }
@@ -1187,17 +1202,18 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         row.PointerCaptureLost += (_, _) => ResetDrag();
     }
 
-    private static Control? FindDragTargetControl(UniformGrid itemGrid, Control draggedRow, Point position)
+    private static bool TryGetToolDropTarget(UniformGrid itemGrid, Point position, out Control? target)
     {
-        foreach (Control child in itemGrid.Children)
+        target = null;
+        // Pointer capture still delivers events over clipped portions of a scrollable menu.
+        if (itemGrid.GetTransformedBounds() is not { } bounds || !bounds.Bounds.Contains(position) ||
+            !bounds.Clip.Contains(position * bounds.Transform))
         {
-            if (child != draggedRow && child.Tag is MainMenuEntry && child.Bounds.Contains(position))
-            {
-                return child;
-            }
+            return false;
         }
 
-        return null;
+        target = itemGrid.Children.FirstOrDefault(child => child.Tag is MainMenuEntry && child.Bounds.Contains(position));
+        return true;
     }
 
     private static bool ReorderTool(string categoryKey, List<string> displayIds, string draggedId, int targetIndex)

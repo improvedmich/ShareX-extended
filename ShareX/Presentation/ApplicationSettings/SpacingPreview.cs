@@ -192,10 +192,21 @@ internal sealed class SpacingPreview : UserControl
     private static Control CreateToolMenu(IReadOnlyList<MainMenuCategory> categories)
     {
         // The first category plus the start of the second one shows headers, buttons and the separator between them.
-        List<MainMenuCategory> preview = categories.Take(1).ToList();
-        if (categories.Count > 1)
+        List<MainMenuCategory> preview = new(2);
+        foreach (MainMenuCategory category in categories)
         {
-            preview.Add(new MainMenuCategory(categories[1].Header, categories[1].Entries.Take(3).ToArray()));
+            IEnumerable<MainMenuEntry> visibleEntries = MainWindow.GetGridMenuEntries(category);
+            MainMenuEntry[] entries = (preview.Count == 0 ? visibleEntries : visibleEntries.Take(3)).ToArray();
+            if (entries.Length == 0)
+            {
+                continue;
+            }
+
+            preview.Add(MainMenuCategory.WithEntryOrder(category.Header, entries, category.Key));
+            if (preview.Count == 2)
+            {
+                break;
+            }
         }
 
         StackPanel content = new()
