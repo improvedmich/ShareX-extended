@@ -22,7 +22,7 @@ from that cleanup.
 .EXAMPLE
 .\Scripts\BuildRelease.ps1 -DeployPath "D:\Programs\ShareX"
 .EXAMPLE
-.\Scripts\BuildRelease.ps1 -FFmpegVersion 8.1
+.\Scripts\BuildRelease.ps1 -FFmpegVersion 9.1
 .EXAMPLE
 .\Scripts\BuildRelease.ps1 -SkipFFmpeg -SkipDeploy
 .EXAMPLE
@@ -31,9 +31,10 @@ $env:SHAREX_DEPLOY_PATH = "D:\Programs\ShareX"; .\Scripts\BuildRelease.ps1
 [CmdletBinding()]
 param(
     [string]$Configuration = 'Release',
+    [ValidateSet('x64', 'ARM64')]
     [string]$Platform = 'x64',
     [string]$DeployPath,
-    [string]$FFmpegVersion = '9.0',
+    [string]$FFmpegVersion = '9.1',
     [switch]$SkipFFmpeg,
     [switch]$SkipDeploy
 )
@@ -61,18 +62,12 @@ function Resolve-DeployPath([string]$explicitPath)
 function Ensure-FFmpeg([string]$buildDirectory, [string]$platform, [string]$ffmpegVersion)
 {
     $ffmpegPath = Join-Path $buildDirectory 'ffmpeg.exe'
-    if (Test-Path -LiteralPath $ffmpegPath) {
-        Write-Host "FFmpeg already present: $ffmpegPath" -ForegroundColor DarkGray
-        return
-    }
-
     # Same source as the "Download FFmpeg" step of .github/workflows/build.yml.
-    $architecture = $platform.ToLowerInvariant()
-    # https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n$ffmpegVersion-latest-$Platform-gpl-$ffmpegVersion.zip
-    $url = "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n$ffmpegVersion-latest-win64-gpl-$ffmpegVersion.zip"
+    $ffmpegPlatform = if ($platform -eq 'ARM64') { 'winarm64' } else { 'win64' }
+    $url = "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n$ffmpegVersion-latest-$ffmpegPlatform-gpl-$ffmpegVersion.zip"
     $tempDirectory = Join-Path ([System.IO.Path]::GetTempPath()) "ShareX-BuildRelease-ffmpeg-$([System.Guid]::NewGuid().ToString('N'))"
 
-    Write-Host "Downloading FFmpeg $ffmpegVersion ($architecture) from $url..." -ForegroundColor Cyan
+    Write-Host "Downloading FFmpeg $ffmpegVersion ($platform) from $url..." -ForegroundColor Cyan
     # Invoke-WebRequest is extremely slow in Windows PowerShell when the progress bar is enabled.
     $progressPreference = 'SilentlyContinue'
     New-Item -ItemType Directory -Path $tempDirectory -Force | Out-Null
