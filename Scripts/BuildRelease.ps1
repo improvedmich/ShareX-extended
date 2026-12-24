@@ -6,8 +6,9 @@ Builds the ShareX solution in Release|x64, provides ffmpeg.exe next to ShareX.ex
 FFmpeg is neither stored in the repository nor referenced as a NuGet package. ShareX always looks for ffmpeg.exe
 next to ShareX.exe, so the CI workflow copies it into ShareX\bin\<Configuration>\win-<platform> after the build
 (see the "Download FFmpeg" step in .github/workflows/build.yml). This script does the same, otherwise the deployed
-build cannot record or convert video. Use -FFmpegVersion to pin another release, -SkipFFmpeg to leave the build
-output untouched.
+build cannot record or convert video. -FFmpegVersion sets the minimum release (major.minor). A compatible local
+copy in the build or deployment folder avoids a download. Never downgrade a newer deployment. -SkipFFmpeg
+leaves ffmpeg.exe untouched in both folders.
 The deployment path is machine local and never stored in the repository. It is resolved in this order:
 1. -DeployPath parameter
 2. SHAREX_DEPLOY_PATH environment variable
@@ -34,6 +35,7 @@ param(
     [ValidateSet('x64', 'ARM64')]
     [string]$Platform = 'x64',
     [string]$DeployPath,
+    [ValidatePattern('^\d+\.\d+$')]
     [string]$FFmpegVersion = '9.1',
     [switch]$SkipFFmpeg,
     [switch]$SkipDeploy
@@ -59,9 +61,52 @@ function Resolve-DeployPath([string]$explicitPath)
     return $null
 }
 
-function Ensure-FFmpeg([string]$buildDirectory, [string]$platform, [string]$ffmpegVersion)
+function Get-FFmpegVersion([string]$path, [string]$platform)
 {
-    $ffmpegPath = Join-Path $buildDirectory 'ffmpeg.exe'
+    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { return $null }
+
+    # Read the PE machine type and embedded BtbN version without running a local or cross-architecture EXE.
+    $reader = [IO.BinaryReader]::new([IO.File]::OpenRead($path))
+    try {
+        $stream = $reader.BaseStream
+        if ($stream.Length -lt 64 -or $reader.ReadUInt16() -ne 0x5A4D) { return $null }
+        $stream.Position = 0x3C
+        $stream.Position = $reader.ReadUInt32()
+        $machine = if ($platform -eq 'ARM64') { 0xAA64 } else { 0x8664 }
+        if ($stream.Position + 6 -gt $stream.Length -or $reader.ReadUInt32() -ne 0x4550 -or $reader.ReadUInt16() -ne $machine) {
+            return $null
+        }
+
+        # Example: FFmpeg version n9.0.2-47-gb204e94e90-20261104. Keep overlap across reads.
+        $buffer = [byte[]]::new(1MB)
+        $tail = ''
+        while (($count = $stream.Read($buffer, 0, $buffer.Length)) -gt 0) {
+            $text = $tail + [Text.Encoding]::ASCII.GetString($buffer, 0, $count)
+            if ($text -cmatch 'FFmpeg version n?(\d+\.\d+(?:\.\d+)?)(?=[-+\s\x00])') {
+                return [version]$Matches[1]
+            }
+            $tail = $text.Substring([Math]::Max(0, $text.Length - 64))
+        }
+        return $null
+    }
+    finally {
+        $reader.Dispose()
+    }
+}
+
+function Ensure-FFmpeg([string]$ffmpegPath, [string]$platform, [version]$ffmpegVersion, [string]$deployFile, [version]$deployVersion)
+{
+    $current = Get-FFmpegVersion $ffmpegPath $platform
+    if ($current -ge $ffmpegVersion) {
+        Write-Host "Keeping FFmpeg $current in the build folder." -ForegroundColor Green
+        return $current
+    }
+    if ($deployVersion -ge $ffmpegVersion) {
+        Write-Host "Reusing FFmpeg $deployVersion from $deployFile" -ForegroundColor Green
+        Copy-Item -LiteralPath $deployFile -Destination $ffmpegPath -Force
+        return $deployVersion
+    }
+
     # Same source as the "Download FFmpeg" step of .github/workflows/build.yml.
     $ffmpegPlatform = if ($platform -eq 'ARM64') { 'winarm64' } else { 'win64' }
     $url = "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n$ffmpegVersion-latest-$ffmpegPlatform-gpl-$ffmpegVersion.zip"
@@ -82,17 +127,18 @@ function Ensure-FFmpeg([string]$buildDirectory, [string]$platform, [string]$ffmp
             throw "ffmpeg.exe was not found in the downloaded archive: $url"
         }
 
+        $downloadedVersion = Get-FFmpegVersion $downloadedExecutable.FullName $platform
+        if ($null -eq $downloadedVersion -or $downloadedVersion -lt $ffmpegVersion) {
+            throw "Expected FFmpeg $ffmpegVersion or newer for $platform in $url"
+        }
         Copy-Item -LiteralPath $downloadedExecutable.FullName -Destination $ffmpegPath -Force
     }
     finally {
         Remove-Item -LiteralPath $tempDirectory -Recurse -Force -ErrorAction SilentlyContinue
     }
 
-    if (-not (Test-Path -LiteralPath $ffmpegPath)) {
-        throw "FFmpeg was not extracted to: $ffmpegPath"
-    }
-
-    Write-Host "FFmpeg ready: $ffmpegPath" -ForegroundColor Green
+    Write-Host "FFmpeg $downloadedVersion ready: $ffmpegPath" -ForegroundColor Green
+    return $downloadedVersion
 }
 
 Write-Host "Building $solution ($Configuration|$Platform)..." -ForegroundColor Cyan
@@ -109,11 +155,22 @@ if (-not (Test-Path -LiteralPath $executable)) {
 
 Write-Host "Build succeeded: $executable" -ForegroundColor Green
 
+if (-not $SkipDeploy) {
+    $resolvedDeployPath = Resolve-DeployPath $DeployPath
+}
+
 if ($SkipFFmpeg) {
     Write-Host 'FFmpeg step skipped.' -ForegroundColor Yellow
 }
 else {
-    Ensure-FFmpeg $buildDirectory $Platform $FFmpegVersion
+    $buildFile = Join-Path $buildDirectory 'ffmpeg.exe'
+    $deployFile = $null
+    $deployVersion = $null
+    if (-not $SkipDeploy -and -not [string]::IsNullOrWhiteSpace($resolvedDeployPath)) {
+        $deployFile = Join-Path $resolvedDeployPath 'ffmpeg.exe'
+        $deployVersion = Get-FFmpegVersion $deployFile $Platform
+    }
+    $buildVersion = Ensure-FFmpeg $buildFile $Platform $FFmpegVersion $deployFile $deployVersion
 }
 
 if ($SkipDeploy) {
@@ -121,7 +178,6 @@ if ($SkipDeploy) {
     return
 }
 
-$resolvedDeployPath = Resolve-DeployPath $DeployPath
 if ([string]::IsNullOrWhiteSpace($resolvedDeployPath)) {
     Write-Host 'No deployment path configured (use -DeployPath, SHAREX_DEPLOY_PATH or Scripts/BuildRelease.local.json). Build only.' -ForegroundColor Yellow
     return
@@ -131,13 +187,24 @@ if (-not (Test-Path -LiteralPath $resolvedDeployPath)) {
     New-Item -ItemType Directory -Path $resolvedDeployPath -Force | Out-Null
 }
 
+# Keep FFmpeg out of /MIR: timestamps do not tell us which version is newer.
+if (-not $SkipFFmpeg) {
+    if ($deployVersion -ge $buildVersion) {
+        Write-Host "Keeping deployed FFmpeg $deployVersion." -ForegroundColor Green
+    }
+    else {
+        Copy-Item -LiteralPath $buildFile -Destination $deployFile -Force
+        Write-Host "Deployed FFmpeg $buildVersion to $deployFile" -ForegroundColor Green
+    }
+}
+
 Write-Host "Mirroring build to $resolvedDeployPath..." -ForegroundColor Cyan
 # /MIR also deletes files that the build does not produce, so keep the files ShareX creates at runtime.
 $robocopyArgs = @(
     $buildDirectory,
     $resolvedDeployPath,
     '/MIR', '/NFL', '/NDL', '/NJH', '/R:2', '/W:1',
-    '/XF', 'Portable', 'PersonalPath.cfg',
+    '/XF', 'Portable', 'PersonalPath.cfg', 'ffmpeg.exe',
     '/XD', (Join-Path $resolvedDeployPath 'ShareX')
 )
 robocopy @robocopyArgs
