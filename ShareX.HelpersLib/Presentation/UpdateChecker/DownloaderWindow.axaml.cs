@@ -300,7 +300,7 @@ public partial class DownloaderWindow : Window
             ProcessStartInfo startInfo = new()
             {
                 FileName = DownloadLocation,
-                Arguments = "/UPDATE",
+                Arguments = $"/UPDATE /DIR=\"{Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory)}\"",
                 UseShellExecute = true
             };
 
